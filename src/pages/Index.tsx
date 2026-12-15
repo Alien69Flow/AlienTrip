@@ -9,6 +9,7 @@ import PartnerMarquee from "@/components/sections/PartnerMarquee";
 import HowItWorks from "@/components/sections/HowItWorks";
 import { useI18n } from "@/lib/i18n";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
+import CosmicBackground from "@/components/hero/CosmicBackground";
 import { Button } from "@/components/ui/button";
 
 const FeaturedDestination = () => {
@@ -61,7 +62,7 @@ const Index = () => {
     <div className="relative">
       {/* Cinematic hero */}
       <div className="starfield relative min-h-[95vh] overflow-hidden flex items-center">
-        <div className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[70rem] h-[70rem] rounded-full bg-gold/5 blur-3xl" />
+        <CosmicBackground />
         <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 py-24">
           <div className="text-center max-w-6xl mx-auto space-y-8">
             <div className={fadeUp(loaded, "")}>
