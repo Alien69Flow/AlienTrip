@@ -2,34 +2,37 @@
 
 ## Product intent & audience
 
-- App de planificación y reserva de viajes.
+- App de planificación y reserva de viajes "AlienTrip".
 - Usuario final busca destinos, consulta itinerarios y presupuestos, marca favoritos y realiza reservas.
-- Asistente conversacional "Aitor" para recomendaciones de destinos, itinerarios y presupuestos.
+- Asistente conversacional "Aitor" para recomendaciones de destinos, itinerarios y presupuestos (respuestas preparadas, sin LLM externo por ahora).
+- Soporte multiidioma (6 idiomas) y funcionalidad de comparadores/SEO que debe mantenerse intacta.
 
 ## Brand personality & voice
 
-- Tono cercano y directo en español.
-- Comunicación orientada a acción (resumenes con bullets, pasos concretos).
-- Marca asociada al nombre "Aitor" para el asistente.
+- Tono cercano y directo en español; comunicación orientada a acción (bullets, pasos concretos).
+- Marca asociada al asistente "Aitor".
+- Nueva dirección aspiracional: lujo de viaje / "Cosmic Luxury" (elegante, cinematográfica, editorial).
 
 ## Visual design & UX direction
 
-- Navegación principal con menú superior; enlace "AI Planner" visible.
-- Buscador principal con campos: categoría, destino, fechas y viajeros.
-- Página de chat para Aitor con sugerencias rápidas e historial de conversaciones guardado.
-- Estado persistente: favoritos, reservas y viajes no se pierden al recargar.
+- Rediseño en curso fusionando 4 plantillas: KERN Studio (tipografía brutalista, scroll suave con inercia, acento naranja quemado #ff4d00), Infinite Canvas/Void (estética tech, mono para etiquetas), Astralis Space Tourism (fondo azul noche profundo, dorado champán, héroe cinematográfico) y Maison Voyage (serif editorial Fraunces/Cormorant, modo oscuro/claro).
+- Paleta propuesta: sustituir verde neón por dorado champán como color principal; naranja quemado reservado para CTAs y precios; texto blanco cálido.
+- Tipografías por roles: serif elegante para titulares, Space Grotesk para UI, mono para etiquetas/precios/códigos.
+- Fondo con textura de estrellas sutil; animaciones de revelado (líneas, blur→foco); micro-interacciones en tarjetas (elevación, zoom de imagen, borde dorado).
+- Portada: héroe a pantalla completa con palabra destacada en dorado, buscador flotante en tarjeta de cristal, secciones editoriales numeradas (01, 02…), cierre con destino destacado a sangre completa.
+- Nav minimalista + panel editorial desplegable con imágenes de categorías; pie con logotipo tipográfico grande.
+- Cabecera estándar en páginas interiores (etiqueta mono + titular serif + subtítulo); Aitor y paneles con el nuevo estilo.
+- Verificar compilación, escritorio/móvil, cambio de idioma y reservas tras el rediseño.
 
 ## Decisions, constraints & rationale
 
-- Backend: Supabase (cliente central configurado).
-- Tablas: viajes, reservas, favoritos, búsquedas, chat_Aitor.
-- RLS activado para control de acceso.
-- Asistente Aitor usa respuestas preparadas, no LLM externo todavía.
-- Build debe compilar sin errores tras cada cambio.
-- Cambios aplicados en lotes para minimizar iteraciones.
+- Backend: Supabase (cliente central). Tablas: viajes, reservas, favoritos, búsquedas, chat_Aitor. RLS activado.
+- Mantener toda la funcionalidad existente (comparadores, 6 idiomas, SEO, Aitor, estado persistente de favoritos/reservas/viajes) durante el rediseño.
+- Build debe compilar sin errores tras cada cambio; cambios aplicados en lotes.
+- Dorado elegido como identidad para transmitir lujo de viaje; naranja solo como "señal de oferta" (pendiente confirmación).
 
 ## Open questions & assumptions
 
-- ¿Conectar un modelo de lenguaje real para Aitor? (próximo paso sugerido, pendiente de confirmación).
-- Se asume que el usuario trabaja en español como idioma principal del producto.
-- Se asume que las búsquedas registradas se usaran luego para analytics o recomendaciones.
+- Pendiente confirmar por el usuario: (1) cambio de verde neón a dorado champán, (2) mantener solo modo oscuro o añadir modo claro, (3) usar naranja quemado para ofertas o todo en dorado.
+- ¿Conectar un LLM real para Aitor? Próximo paso sugerido, pendiente de confirmación.
+- Asumido: español como idioma principal del producto; búsquedas registradas se usarán para analytics/recomendaciones.
