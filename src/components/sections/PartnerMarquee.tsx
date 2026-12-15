@@ -5,7 +5,7 @@ import { useI18n } from "@/lib/i18n";
 // Continuous marquee of real market partners — reinforces "we compare everything".
 const PartnerMarquee = () => {
   const { t } = useI18n();
-  const all = [...flightProviders, ...stayProviders, ...activityProviders, ...transportProviders, ...carRentalProviders, ...esimProviders, ...transferProviders, ...insuranceProviders, ...packageProviders];
+  const all = [...flightProviders, ...stayProviders, ...activityProviders, ...transportProviders, ...carRentalProviders, ...esimProviders, ...transferProviders, ...insuranceProviders, ...packageProviders, ...cruiseProviders, ...campingProviders, ...luggageStorageProviders];
   const unique = Array.from(new Map(all.map((p) => [p.id, p])).values());
   const row = [...unique, ...unique]; // duplicated for seamless loop
 

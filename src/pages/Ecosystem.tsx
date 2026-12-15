@@ -218,6 +218,40 @@ const Ecosystem = () => {
           </Link>
         </div>
       </div>
+
+      {/* Cosmic photo backdrop fixed section */}
+      <section className="relative mt-24 py-24 overflow-hidden">
+        <div className="absolute inset-0">
+          <img
+            src="https://images.pexels.com/photos/11032567/pexels-photo-11032567.jpeg?auto=compress&cs=tinysrgb&w=1920"
+            alt=""
+            className="h-full w-full object-cover"
+            loading="lazy"
+          />
+          <div className="absolute inset-0 bg-background/75" />
+        </div>
+        <div className="relative max-w-4xl mx-auto px-4 text-center">
+          <p className="font-mono-tech text-[11px] tracking-[0.3em] uppercase gold-text mb-4">Newsletter</p>
+          <h2 className="font-editorial text-3xl sm:text-5xl text-foreground mb-4">Recibe las novedades de la DAO</h2>
+          <p className="text-sm sm:text-base text-muted-foreground max-w-xl mx-auto mb-8">
+            Suscríbete al boletín de AlienFlowSpace para recibir cursos, anuncios de la comunidad y lanzamientos de nuevos proyectos antes que nadie.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center max-w-md mx-auto">
+            <input
+              type="email"
+              placeholder="tu@email.com"
+              className="flex-1 h-11 rounded-full bg-background/70 border border-border/60 px-4 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+            />
+            <button
+              type="button"
+              onClick={() => window.open(`mailto:${ECOSYSTEM.email}?subject=Suscripción%20al%20boletín%20A%20Trip`, "_blank")}
+              className="h-11 px-6 rounded-full bg-primary text-primary-foreground text-sm font-semibold neon-glow hover:opacity-90 transition-opacity"
+            >
+              Suscribirme
+            </button>
+          </div>
+        </div>
+      </section>
     </div>
   );
 };

@@ -234,6 +234,31 @@ const Footer = () => {
                   </a>
                 </li>
               ))}
+              <li className="pt-2 mt-2 border-t border-border/30">
+                <a
+                  href="https://dorahacks.io/buidl/39208"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs text-muted-foreground hover:text-primary transition-colors duration-200"
+                >
+                  Foro — DoraHacks
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://hackmd.io/@Alien69Flow"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs text-muted-foreground hover:text-primary transition-colors duration-200"
+                >
+                  Foro — HackMD
+                </a>
+              </li>
+              <li>
+                <Link to="/ecosystem" className="text-xs text-muted-foreground hover:text-primary transition-colors duration-200 flex items-center gap-1.5">
+                  <Mail size={12} /> Boletín de la DAO
+                </Link>
+              </li>
             </ul>
           </div>
 
