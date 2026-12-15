@@ -1,14 +1,17 @@
-import { motion } from "framer-motion";
 import { Search, GitCompare, Bot, TicketCheck } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
 const HowItWorks = () => {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const revealRef = useScrollReveal();
+  const stepLabel = lang === "es" ? "PASO" : lang === "pt" ? "PASSO" : "STEP";
+
   const steps = [
-    { icon: Search, title: t("how.step1"), desc: t("how.step1.desc") },
-    { icon: GitCompare, title: t("how.step2"), desc: t("how.step2.desc") },
-    { icon: Bot, title: t("how.step3"), desc: t("how.step3.desc") },
-    { icon: TicketCheck, title: t("how.step4"), desc: t("how.step4.desc") },
+    { icon: Search, num: "01", title: t("how.step1"), desc: t("how.step1.desc") },
+    { icon: GitCompare, num: "02", title: t("how.step2"), desc: t("how.step2.desc") },
+    { icon: Bot, num: "03", title: t("how.step3"), desc: t("how.step3.desc") },
+    { icon: TicketCheck, num: "04", title: t("how.step4"), desc: t("how.step4.desc") },
   ];
   const stats = [
     { value: "60+", label: t("how.stats.providers") },
@@ -18,57 +21,38 @@ const HowItWorks = () => {
   ];
 
   return (
-    <section className="py-20 px-4">
+    <section ref={revealRef} className="py-24 px-4">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-14">
-          <h2 className="text-2xl sm:text-3xl font-display font-bold text-foreground mb-2">
+        <div className="mb-16 max-w-2xl">
+          <p className="font-mono-tech text-[11px] tracking-[0.3em] uppercase gold-text mb-4">
             {t("how.title")}
-          </h2>
-          <p className="text-sm text-muted-foreground max-w-lg mx-auto">
-            {t("how.subtitle")}
           </p>
+          <h2 className="font-editorial text-3xl sm:text-5xl font-light text-foreground leading-[1.1]">
+            {t("how.subtitle")}
+          </h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-          {steps.map((s, i) => (
-            <motion.div
-              key={s.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="relative"
-            >
-              {i < steps.length - 1 && (
-                <div className="hidden lg:block absolute top-8 left-[calc(100%-1rem)] w-8 border-t border-dashed border-border" />
-              )}
-              <div className="text-center px-2">
-                <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-primary/10 flex items-center justify-center">
-                  <s.icon size={26} className="text-primary" />
-                </div>
-                <p className="text-[11px] font-bold tracking-widest text-primary mb-1">
-                  {t("how.step1").includes("Paso") ? "PASO" : "STEP"} {i + 1}
-                </p>
-                <h3 className="font-display font-semibold text-foreground mb-1.5">{s.title}</h3>
-                <p className="text-xs text-muted-foreground leading-relaxed">{s.desc}</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12 mb-20">
+          {steps.map((s) => (
+            <div key={s.num} className="reveal-blur border-t border-border pt-6">
+              <div className="flex items-baseline justify-between mb-4">
+                <span className="font-editorial text-5xl font-light text-gold/60">{s.num}</span>
+                <s.icon size={20} className="text-primary" />
               </div>
-            </motion.div>
-          ))}
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="grid grid-cols-2 lg:grid-cols-4 gap-px rounded-2xl overflow-hidden bg-border/60 border border-border/60"
-        >
-          {stats.map((s) => (
-            <div key={s.label} className="bg-card px-6 py-8 text-center">
-              <p className="text-3xl font-display font-bold neon-text">{s.value}</p>
-              <p className="text-xs text-muted-foreground mt-1">{s.label}</p>
+              <h3 className="font-display font-semibold text-foreground mb-2">{s.title}</h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">{s.desc}</p>
             </div>
           ))}
-        </motion.div>
+        </div>
+
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-px rounded-2xl overflow-hidden bg-border/50 border border-border/50">
+          {stats.map((s) => (
+            <div key={s.label} className="bg-card px-6 py-10 text-center">
+              <p className="font-editorial text-4xl sm:text-5xl font-light gold-text">{s.value}</p>
+              <p className="font-mono-tech text-[10px] tracking-[0.2em] uppercase text-muted-foreground mt-2">{s.label}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

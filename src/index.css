@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,53 +6,96 @@
 
 @layer base {
   :root {
-    --background: 0 0% 3.5%;
-    --foreground: 0 0% 95%;
+    /* Cosmic Luxury — dark blue-night (default) */
+    --background: 225 30% 4%;
+    --foreground: 45 40% 96%;
 
-    --card: 0 0% 6%;
-    --card-foreground: 0 0% 95%;
+    --card: 226 28% 7%;
+    --card-foreground: 45 40% 96%;
 
-    --popover: 0 0% 6%;
-    --popover-foreground: 0 0% 95%;
+    --popover: 226 28% 7%;
+    --popover-foreground: 45 40% 96%;
 
     --primary: 142 71% 45%;
     --primary-foreground: 0 0% 2%;
 
-    --secondary: 0 0% 10%;
-    --secondary-foreground: 0 0% 95%;
+    --secondary: 226 20% 11%;
+    --secondary-foreground: 45 30% 95%;
 
-    --muted: 0 0% 12%;
-    --muted-foreground: 0 0% 55%;
+    --muted: 226 20% 11%;
+    --muted-foreground: 45 15% 62%;
 
-    --accent: 270 60% 55%;
-    --accent-foreground: 0 0% 95%;
+    --gold: 42 65% 62%;
+    --accent: 42 65% 62%;
+    --accent-foreground: 226 30% 6%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 0 0% 14%;
-    --input: 0 0% 14%;
+    --border: 45 30% 90% / 0.09;
+    --input: 226 20% 14%;
     --ring: 142 71% 45%;
 
     --radius: 0.75rem;
 
-    --sidebar-background: 0 0% 5%;
-    --sidebar-foreground: 0 0% 95%;
+    --sidebar-background: 226 28% 6%;
+    --sidebar-foreground: 45 40% 96%;
     --sidebar-primary: 142 71% 45%;
     --sidebar-primary-foreground: 0 0% 2%;
-    --sidebar-accent: 0 0% 12%;
-    --sidebar-accent-foreground: 0 0% 95%;
-    --sidebar-border: 0 0% 14%;
+    --sidebar-accent: 226 20% 12%;
+    --sidebar-accent-foreground: 45 40% 96%;
+    --sidebar-border: 45 30% 90% / 0.09;
     --sidebar-ring: 142 71% 45%;
 
-    /* Custom AlienTrip tokens */
+    /* AlienTrip tokens */
     --neon: 142 71% 45%;
     --neon-glow: 142 71% 55%;
     --alien-purple: 270 60% 55%;
     --alien-blue: 200 80% 50%;
-    --glass: 0 0% 100% / 0.06;
-    --glass-border: 0 0% 100% / 0.1;
-    --glass-hover: 0 0% 100% / 0.1;
+  }
+
+  /* Light mode — Maison Voyage inspired warm paper */
+  .light {
+    --background: 45 30% 97%;
+    --foreground: 226 25% 10%;
+
+    --card: 45 40% 100%;
+    --card-foreground: 226 25% 10%;
+
+    --popover: 45 40% 100%;
+    --popover-foreground: 226 25% 10%;
+
+    --primary: 152 60% 32%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 45 20% 92%;
+    --secondary-foreground: 226 25% 10%;
+
+    --muted: 45 20% 92%;
+    --muted-foreground: 226 10% 38%;
+
+    --gold: 36 60% 45%;
+    --accent: 36 60% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 226 25% 10% / 0.12;
+    --input: 45 20% 88%;
+    --ring: 152 60% 32%;
+
+    --sidebar-background: 45 30% 96%;
+    --sidebar-foreground: 226 25% 10%;
+    --sidebar-primary: 152 60% 32%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 45 20% 90%;
+    --sidebar-accent-foreground: 226 25% 10%;
+    --sidebar-border: 226 25% 10% / 0.12;
+    --sidebar-ring: 152 60% 32%;
+
+    --neon: 152 60% 32%;
+    --neon-glow: 152 60% 40%;
   }
 }
 
@@ -64,25 +107,40 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
     font-family: 'Inter', sans-serif;
+    transition: background-color 0.4s ease, color 0.4s ease;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Space Grotesk', sans-serif;
   }
+
+  .font-editorial {
+    font-family: 'Fraunces', Georgia, serif;
+  }
+
+  .font-mono-tech {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+  }
 }
 
 @layer utilities {
   .glass {
-    @apply bg-white/[0.06] backdrop-blur-xl border border-white/[0.1];
+    @apply backdrop-blur-xl border;
+    background: hsl(var(--card) / 0.55);
+    border-color: hsl(var(--border));
   }
 
   .glass-hover {
-    @apply hover:bg-white/[0.1] transition-colors;
+    @apply hover:bg-white/[0.08] transition-colors;
   }
 
   .neon-text {
     color: hsl(var(--neon));
-    text-shadow: 0 0 20px hsl(var(--neon) / 0.4), 0 0 40px hsl(var(--neon) / 0.2);
+    text-shadow: 0 0 20px hsl(var(--neon) / 0.35), 0 0 40px hsl(var(--neon) / 0.15);
+  }
+
+  .gold-text {
+    color: hsl(var(--gold));
   }
 
   .neon-border {
@@ -93,6 +151,73 @@
   .neon-glow {
     box-shadow: 0 0 20px hsl(var(--neon) / 0.3), 0 0 60px hsl(var(--neon) / 0.1);
   }
+
+  /* Starfield texture — Astralis style */
+  .starfield {
+    position: relative;
+  }
+
+  .starfield::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(1px 1px at 12% 22%, hsl(var(--foreground) / 0.5) 50%, transparent 50%),
+      radial-gradient(1px 1px at 34% 68%, hsl(var(--foreground) / 0.3) 50%, transparent 50%),
+      radial-gradient(1.5px 1.5px at 55% 15%, hsl(var(--gold) / 0.4) 50%, transparent 50%),
+      radial-gradient(1px 1px at 71% 52%, hsl(var(--foreground) / 0.35) 50%, transparent 50%),
+      radial-gradient(1px 1px at 83% 81%, hsl(var(--foreground) / 0.3) 50%, transparent 50%),
+      radial-gradient(1.5px 1.5px at 91% 34%, hsl(var(--neon) / 0.25) 50%, transparent 50%),
+      radial-gradient(1px 1px at 25% 88%, hsl(var(--gold) / 0.3) 50%, transparent 50%),
+      radial-gradient(1px 1px at 63% 93%, hsl(var(--foreground) / 0.25) 50%, transparent 50%);
+    background-size: 640px 640px;
+    opacity: 0.6;
+  }
+
+  .light .starfield::before {
+    opacity: 0.35;
+  }
+
+  /* Scroll reveal */
+  .reveal-line {
+    display: block;
+    overflow: hidden;
+  }
+
+  .reveal-line > span {
+    display: block;
+    transform: translateY(110%);
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal-line.is-visible > span {
+    transform: translateY(0);
+  }
+
+  .reveal-blur {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(16px);
+    transition: opacity 0.8s ease, filter 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal-blur.is-visible {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+
+  /* Card hover — luxury micro-interaction */
+  .lux-card {
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+  }
+
+  .lux-card:hover {
+    transform: translateY(-4px);
+    border-color: hsl(var(--gold) / 0.45);
+    box-shadow: 0 12px 40px -12px hsl(42 65% 62% / 0.18);
+  }
 }
 
 @keyframes marquee {
@@ -101,7 +226,7 @@
 }
 
 .animate-marquee {
-  animation: marquee 40s linear infinite;
+  animation: marquee 55s linear infinite;
 }
 
 .animate-marquee:hover {

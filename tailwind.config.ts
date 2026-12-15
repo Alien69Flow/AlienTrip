@@ -21,6 +21,8 @@ export default {
       fontFamily: {
         sans: ["Inter", "sans-serif"],
         display: ["Space Grotesk", "sans-serif"],
+        editorial: ["Fraunces", "Georgia", "serif"],
+        monotech: ["JetBrains Mono", "ui-monospace", "monospace"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -60,6 +62,7 @@ export default {
           DEFAULT: "hsl(var(--neon))",
           glow: "hsl(var(--neon-glow))",
         },
+        gold: "hsl(var(--gold))",
         alien: {
           purple: "hsl(var(--alien-purple))",
           blue: "hsl(var(--alien-blue))",

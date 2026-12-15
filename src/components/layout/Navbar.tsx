@@ -3,15 +3,17 @@ import { Link, useLocation } from "react-router-dom";
 import {
   Bot, Bus, Car, Compass, Home, Hotel,
   Menu, Package, Plane, Route, Shield, Smartphone,
-  TrainFront, UtensilsCrossed, X, ChevronDown, User, Globe,
+  TrainFront, UtensilsCrossed, X, ChevronDown, User, Globe, Sun, Moon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import { useI18n, LANGS } from "@/lib/i18n";
+import { useTheme } from "@/contexts/ThemeContext";
 
 const Navbar = () => {
   const location = useLocation();
   const { t, lang, setLang } = useI18n();
+  const { theme, toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
@@ -160,6 +162,13 @@ const Navbar = () => {
                 )}
               </AnimatePresence>
             </div>
+            <button
+              onClick={toggleTheme}
+              aria-label="Toggle theme"
+              className="p-2 text-muted-foreground hover:text-gold hover:bg-secondary/50 rounded-full transition-colors"
+            >
+              {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
             <Link to="/dashboard" className="p-2 text-muted-foreground hover:text-foreground hover:bg-secondary/50 rounded-full transition-colors mr-2">
               <User size={20} />
             </Link>

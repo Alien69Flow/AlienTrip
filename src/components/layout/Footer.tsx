@@ -6,6 +6,7 @@ import {
   Send, Github, MessageCircle,
   CreditCard, Lock, Headphones,
 } from "lucide-react";
+import { useI18n } from "@/lib/i18n";
 
 const serviceLinks = [
   { to: "/activities", label: "Actividades", icon: Compass },
@@ -64,8 +65,16 @@ const trustBadges = [
 ];
 
 const Footer = () => {
+  const { t } = useI18n();
+
   return (
-    <footer className="border-t border-border/50 bg-card/30 backdrop-blur-sm">
+    <footer className="border-t border-border/50 bg-card/30 backdrop-blur-sm overflow-hidden">
+      {/* Giant typographic wordmark — editorial signature */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+        <p className="font-editorial text-[18vw] sm:text-[11rem] leading-[0.85] font-light text-foreground/[0.07] select-none pointer-events-none text-center">
+          AlienTrip
+        </p>
+      </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {/* Trust badges bar */}
         <div className="flex flex-wrap justify-center gap-6 pb-12 mb-12 border-b border-border/30">
@@ -104,7 +113,7 @@ const Footer = () => {
 
           {/* Services col 1 */}
           <div>
-            <h4 className="font-display font-semibold text-foreground mb-4 text-xs uppercase tracking-wider">Explorar</h4>
+            <h4 className="font-mono-tech text-[10px] uppercase tracking-[0.25em] text-gold mb-4">Explorar</h4>
             <ul className="space-y-2.5">
               {serviceLinks.map((l) => (
                 <li key={l.to}>
@@ -118,7 +127,7 @@ const Footer = () => {
 
           {/* Services col 2 */}
           <div>
-            <h4 className="font-display font-semibold text-foreground mb-4 text-xs uppercase tracking-wider">Servicios</h4>
+            <h4 className="font-mono-tech text-[10px] uppercase tracking-[0.25em] text-gold mb-4">Servicios</h4>
             <ul className="space-y-2.5">
               {moreServiceLinks.map((l) => (
                 <li key={l.to}>
@@ -132,7 +141,7 @@ const Footer = () => {
 
           {/* Company */}
           <div>
-            <h4 className="font-display font-semibold text-foreground mb-4 text-xs uppercase tracking-wider">Comunidad DAO</h4>
+            <h4 className="font-mono-tech text-[10px] uppercase tracking-[0.25em] text-gold mb-4">Comunidad DAO</h4>
             <ul className="space-y-2.5">
               {communityLinks.map((l) => (
                 <li key={l.label}>
@@ -152,7 +161,7 @@ const Footer = () => {
 
           {/* Dev & official channels */}
           <div>
-            <h4 className="font-display font-semibold text-foreground mb-4 text-xs uppercase tracking-wider">Desarrollo</h4>
+            <h4 className="font-mono-tech text-[10px] uppercase tracking-[0.25em] text-gold mb-4">Desarrollo</h4>
             <ul className="space-y-2.5">
               {devLinks.map((l) => (
                 <li key={l.label}>
@@ -171,7 +180,7 @@ const Footer = () => {
 
                   {/* Legal */}
           <div>
-            <h4 className="font-display font-semibold text-foreground mb-4 text-xs uppercase tracking-wider">Legal</h4>
+            <h4 className="font-mono-tech text-[10px] uppercase tracking-[0.25em] text-gold mb-4">Legal</h4>
             <ul className="space-y-2.5">
               {legalLinks.map((l) => (
                 <li key={l.label}>
@@ -215,7 +224,7 @@ const Footer = () => {
         <div className="mt-14 pt-6 border-t border-border/30">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="text-[11px] text-muted-foreground">
-              © 2026 AlienTrip · Ecosistema <span className="text-primary">AlienFlow</span>
+              © 2026 AlienTrip · Ecosistema <span className="text-gold">AlienFlow</span>
             </p>
             <p className="text-[11px] text-muted-foreground">
               Powered by <span className="text-primary font-medium">AI Tor</span>

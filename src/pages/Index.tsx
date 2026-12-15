@@ -1,47 +1,86 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Bot } from "lucide-react";
+import { ArrowRight, ArrowDownRight, Bot } from "lucide-react";
 import UnifiedSearch from "@/components/search/UnifiedSearch";
 import TrustBadges from "@/components/hero/TrustBadges";
-import ChromaticSmoke from "@/components/hero/ChromaticSmoke";
 import TrendingDestinations from "@/components/sections/TrendingDestinations";
 import CategoryShowcase from "@/components/sections/CategoryShowcase";
 import PartnerMarquee from "@/components/sections/PartnerMarquee";
 import HowItWorks from "@/components/sections/HowItWorks";
-import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
+import { Button } from "@/components/ui/button";
+
+const FeaturedDestination = () => {
+  const { t } = useI18n();
+  const revealRef = useScrollReveal();
+
+  return (
+    <section ref={revealRef} className="relative px-4 pb-24">
+      <div className="max-w-7xl mx-auto">
+        <div className="reveal-blur relative overflow-hidden rounded-3xl">
+          <img
+            src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1600&auto=format&fit=crop"
+            alt="Bali"
+            className="h-[60vh] w-full object-cover"
+            loading="lazy"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
+          <div className="absolute bottom-0 left-0 right-0 p-8 sm:p-14">
+            <p className="font-mono-tech text-[11px] tracking-[0.3em] uppercase gold-text mb-3">
+              {t("inspiration")}
+            </p>
+            <h2 className="font-editorial text-4xl sm:text-6xl text-foreground mb-4 max-w-2xl leading-[1.05]">
+              Bali
+            </h2>
+            <p className="text-sm sm:text-base text-muted-foreground max-w-lg mb-6">
+              Arrozales infinitos, templos entre la niebla y el mejor coliving del planeta para nómadas.
+            </p>
+            <Button variant="outline" className="rounded-full border-gold/40 text-foreground hover:bg-gold/10 gap-2" asChild>
+              <Link to="/activities?destination=Bali">
+                {t("trending.title")} <ArrowDownRight size={15} />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
 
 const fadeUp = (loaded: boolean, delay: string) =>
-  `transition-all duration-700 ${delay} ${loaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`;
+  `transition-all duration-1000 ease-out ${delay} ${loaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`;
 
 const Index = () => {
   const [loaded, setLoaded] = useState(false);
   const { t } = useI18n();
+  const revealRef = useScrollReveal();
   useEffect(() => setLoaded(true), []);
 
   return (
     <div className="relative">
-      {/* Hero */}
-      <div className="relative min-h-[92vh] overflow-hidden flex items-center">
-        <ChromaticSmoke />
-        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 py-20">
-          <div className="text-center max-w-5xl mx-auto space-y-6">
+      {/* Cinematic hero */}
+      <div className="starfield relative min-h-[95vh] overflow-hidden flex items-center">
+        <div className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[70rem] h-[70rem] rounded-full bg-gold/5 blur-3xl" />
+        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 py-24">
+          <div className="text-center max-w-6xl mx-auto space-y-8">
             <div className={fadeUp(loaded, "")}>
-              <span className="inline-block px-4 py-1.5 rounded-full glass text-sm font-medium text-foreground">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass font-mono-tech text-[11px] tracking-[0.25em] uppercase text-foreground/80">
+                <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse-neon" />
                 {t("hero.badge")}
               </span>
             </div>
 
             <h1
-              className={`text-4xl sm:text-6xl md:text-7xl font-display font-bold text-foreground tracking-tight ${fadeUp(loaded, "delay-100")}`}
+              className={`font-editorial text-5xl sm:text-7xl md:text-8xl font-light text-foreground leading-[1.02] tracking-tight ${fadeUp(loaded, "delay-100")}`}
             >
               {t("hero.title1")}
               <br />
-              <span className="neon-text">{t("hero.title2")}</span>
+              <em className="gold-text not-italic font-editorial italic">{t("hero.title2")}</em>
             </h1>
 
             <p
-              className={`text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto ${fadeUp(loaded, "delay-200")}`}
+              className={`text-base sm:text-lg text-muted-foreground max-w-xl mx-auto ${fadeUp(loaded, "delay-200")}`}
             >
               {t("hero.subtitle")}
             </p>
@@ -50,37 +89,35 @@ const Index = () => {
               <UnifiedSearch />
             </div>
 
-            <div className={fadeUp(loaded, "delay-[400ms]")}>
+            <div className={fadeUp(loaded, "delay-[500ms]")}>
               <TrustBadges />
             </div>
           </div>
         </div>
       </div>
 
-      {/* Real market partners */}
       <PartnerMarquee />
-
-      {/* Sections */}
       <HowItWorks />
       <TrendingDestinations />
       <CategoryShowcase />
+      <FeaturedDestination />
 
       {/* Final CTA */}
-      <section className="px-4 pb-24">
-        <div className="max-w-5xl mx-auto relative overflow-hidden rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/15 via-card to-card p-10 sm:p-16 text-center">
-          <div className="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-primary/10 blur-3xl" />
-          <div className="absolute -bottom-24 -left-16 w-64 h-64 rounded-full bg-primary/10 blur-3xl" />
-          <div className="relative">
-            <div className="w-14 h-14 mx-auto mb-5 rounded-2xl bg-primary/15 flex items-center justify-center">
-              <Bot size={26} className="text-primary" />
+      <section className="px-4 pb-28">
+        <div ref={revealRef} className="max-w-5xl mx-auto relative overflow-hidden rounded-3xl border border-gold/25 bg-gradient-to-br from-gold/10 via-card to-card p-10 sm:p-20 text-center">
+          <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-gold/10 blur-3xl" />
+          <div className="absolute -bottom-28 -left-20 w-72 h-72 rounded-full bg-primary/10 blur-3xl" />
+          <div className="reveal-blur relative">
+            <div className="w-14 h-14 mx-auto mb-6 rounded-2xl bg-gold/15 flex items-center justify-center">
+              <Bot size={26} className="text-gold" />
             </div>
-            <h2 className="text-2xl sm:text-4xl font-display font-bold text-foreground mb-3">
+            <h2 className="font-editorial text-3xl sm:text-5xl font-light text-foreground mb-4 leading-tight">
               {t("cta.title")}
             </h2>
-            <p className="text-sm sm:text-base text-muted-foreground max-w-xl mx-auto mb-8">
+            <p className="text-sm sm:text-base text-muted-foreground max-w-xl mx-auto mb-10">
               {t("cta.subtitle")}
             </p>
-            <Button size="lg" className="neon-glow rounded-full px-8 h-12 text-sm font-semibold gap-2" asChild>
+            <Button size="lg" className="neon-glow rounded-full px-10 h-12 text-sm font-semibold gap-2" asChild>
               <Link to="/ai-planner">
                 {t("cta.button")} <ArrowRight size={16} />
               </Link>

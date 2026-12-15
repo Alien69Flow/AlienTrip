@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { UserProvider } from "@/contexts/UserContext";
+import { ThemeProvider } from "@/contexts/ThemeContext";
 import Layout from "@/components/layout/Layout";
 import AitorBubble from "@/components/aitor/AitorBubble";
 import SearchResults from "./pages/SearchResults";
@@ -30,7 +31,8 @@ const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <UserProvider>
+    <ThemeProvider>
+      <UserProvider>
       <TooltipProvider>
         <Toaster />
         <Sonner />
@@ -60,7 +62,8 @@ const App = () => (
           </Layout>
         </BrowserRouter>
       </TooltipProvider>
-    </UserProvider>
+      </UserProvider>
+    </ThemeProvider>
   </QueryClientProvider>
 );
 
