@@ -4,11 +4,11 @@ export const ECOSYSTEM = {
   email: "info@alienflow.space",
   docs: "https://alienflowspace.gitbook.io/DAO",
   projects: [
-    { name: "AlienFlow", url: "https://alienflow.space", desc: "La DAO madre" },
-    { name: "Aitor", url: "https://aitor.alienflow.space", desc: "Nuestra IA" },
-    { name: "ADEX", url: "https://adex.alienflow.space", desc: "Exchange descentralizado" },
-    { name: "ACE", url: "https://ace.alienflow.space", desc: "Ecosistema creativo" },
-    { name: "ATrip", url: "https://atrip.alienflow.space", desc: "Esta super-app de viajes" },
+    { name: "AlienFlow", url: "https://alienflow.space", desc: "La DAO madre — academy, clubs y comunidad" },
+    { name: "Aitor", url: "https://aitor.alienflow.space", desc: "Asistente de IA para tus viajes" },
+    { name: "ADEX", url: "https://adex.alienflow.space", desc: "Exchange descentralizado sin custodia" },
+    { name: "ACE", url: "https://ace.alienflow.space", desc: "Estudio creativo y arte digital" },
+    { name: "ATrip", url: "https://atrip.alienflow.space", desc: "Esta super-app de viajes — comparador todo-en-uno" },
   ],
   pages: [
     { name: "Sobre la DAO", url: "https://alienflow.space/about" },

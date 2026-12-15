@@ -18,9 +18,9 @@ export type Provider = {
   domain: string;
 };
 
-// Google favicon service — serves each provider's official logo/icon.
+// DuckDuckGo favicon service — serves each provider's official logo/icon.
 export const providerFavicon = (domain: string, size = 64) =>
-  `https://www.google.com/s2/favicons?domain=${domain}&sz=${size}`;
+  `https://icons.duckduckgo.com/ip3/${domain}.ico`;
 
 export const flightProviders: Provider[] = [
   {

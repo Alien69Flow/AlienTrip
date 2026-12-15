@@ -26,6 +26,7 @@ import Restaurants from "./pages/Restaurants";
 import Stays from "./pages/Stays";
 import Trains from "./pages/Trains";
 import Transfers from "./pages/Transfers";
+import Ecosystem from "./pages/Ecosystem";
 
 const queryClient = new QueryClient();
 
@@ -42,6 +43,7 @@ const App = () => (
           <Layout>
             <Routes>
               <Route path="/" element={<Index />} />
+              <Route path="/ecosystem" element={<Ecosystem />} />
               <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/ai-planner" element={<AiPlanner />} />
             <Route path="/activities" element={<Activities />} />

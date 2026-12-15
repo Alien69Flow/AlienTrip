@@ -141,6 +141,11 @@ const Footer = () => {
           <div>
             <h4 className="font-mono-tech text-[10px] uppercase tracking-[0.25em] text-gold mb-4">Ecosistema</h4>
             <ul className="space-y-2.5">
+              <li>
+                <Link to="/ecosystem" className="text-xs text-primary font-medium hover:text-gold transition-colors duration-200">
+                  Ver todo el ecosistema →
+                </Link>
+              </li>
               {ECOSYSTEM.projects.map((p) => (
                 <li key={p.name}>
                   <a
