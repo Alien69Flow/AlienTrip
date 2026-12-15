@@ -6,7 +6,7 @@ import {
   Send, Github, MessageCircle,
   CreditCard, Lock, Headphones,
 } from "lucide-react";
-import { useI18n } from "@/lib/i18n";
+import { ECOSYSTEM } from "@/lib/ecosystem";
 
 const serviceLinks = [
   { to: "/activities", label: "Actividades", icon: Compass },
@@ -24,13 +24,13 @@ const moreServiceLinks = [
   { to: "/trains", label: "Trenes", icon: TrainFront },
   { to: "/flights", label: "Vuelos", icon: Plane },
   { to: "/ai-planner", label: "AI Planner", icon: Bot },
-];
+].sort((a, b) => a.label.localeCompare(b.label));
 
 const legalLinks = [
   { label: "Privacidad", href: "#" },
   { label: "Términos de uso", href: "#" },
   { label: "Cookies", href: "#" },
-];
+].sort((a, b) => a.label.localeCompare(b.label));
 
 const socialLinks = [
   { icon: Twitter, href: "https://x.com/alien69flow", label: "X (Twitter)" },
@@ -50,13 +50,13 @@ const communityLinks = [
   { label: "Facebook — Alien69Flow", href: "https://facebook.com/Alien69Flow" },
   { label: "DoraHacks — Alien69Flow", href: "https://dorahacks.io" },
   { label: "HackMD — @Alien69Flow", href: "https://hackmd.io/@Alien69Flow" },
-];
+].sort((a, b) => a.label.localeCompare(b.label));
 
 const devLinks = [
   { label: "GitHub — Alien69Flow", href: "https://github.com/Alien69Flow" },
   { label: "Farcaster — @alien69flow", href: "https://warpcast.com/alien69flow" },
   { label: "X — @alien69flow", href: "https://x.com/alien69flow" },
-];
+].sort((a, b) => a.label.localeCompare(b.label));
 
 const trustBadges = [
   { icon: Lock, text: "Pago seguro" },
@@ -65,14 +65,12 @@ const trustBadges = [
 ];
 
 const Footer = () => {
-  const { t } = useI18n();
-
   return (
     <footer className="border-t border-border/50 bg-card/30 backdrop-blur-sm overflow-hidden">
       {/* Giant typographic wordmark — editorial signature */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
         <p className="font-editorial text-[18vw] sm:text-[11rem] leading-[0.85] font-light text-foreground/[0.07] select-none pointer-events-none text-center">
-          AlienTrip
+          A Trip
         </p>
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -92,7 +90,7 @@ const Footer = () => {
           {/* Brand */}
           <div className="col-span-2 md:col-span-1">
             <span className="text-lg font-display font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
-              👽 AlienTrip
+              👽 A Trip
             </span>
             <p className="mt-3 text-xs text-muted-foreground leading-relaxed">
               La super-app definitiva para viajeros. 12 servicios en un solo lugar.
@@ -139,7 +137,27 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Company */}
+          {/* Ecosystem */}
+          <div>
+            <h4 className="font-mono-tech text-[10px] uppercase tracking-[0.25em] text-gold mb-4">Ecosistema</h4>
+            <ul className="space-y-2.5">
+              {ECOSYSTEM.projects.map((p) => (
+                <li key={p.name}>
+                  <a
+                    href={p.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs text-muted-foreground hover:text-primary transition-colors duration-200"
+                  >
+                    {p.name}
+                    <span className="ml-1.5 text-[10px] text-muted-foreground/50">{p.desc}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* DAO community */}
           <div>
             <h4 className="font-mono-tech text-[10px] uppercase tracking-[0.25em] text-gold mb-4">Comunidad DAO</h4>
             <ul className="space-y-2.5">
@@ -206,6 +224,7 @@ const Footer = () => {
             ["TikTok", "https://tiktok.com/@alien69flow"],
             ["Threads", "https://threads.net/@alien69flow"],
             ["Facebook", "https://facebook.com/Alien69Flow"],
+            ["DAO", "https://alienflow.space"],
           ].map(([label, href]) => (
             <a
               key={label}
@@ -224,7 +243,7 @@ const Footer = () => {
         <div className="mt-14 pt-6 border-t border-border/30">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="text-[11px] text-muted-foreground">
-              © 2026 AlienTrip · Ecosistema <span className="text-gold">AlienFlow</span>
+              © 2026 A Trip · Ecosistema <span className="text-gold">AlienFlow</span>
             </p>
             <p className="text-[11px] text-muted-foreground">
               Powered by <span className="text-primary font-medium">AI Tor</span>

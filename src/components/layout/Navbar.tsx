@@ -20,24 +20,23 @@ const Navbar = () => {
 
   const navKey = (to: string) =>
     `nav.${to === "/ai-planner" ? "aiPlanner" : to === "/trip-planner" ? "tripPlanner" : to.slice(1)}`;
-  const mainLinks = [
+  const allLinks = [
     { to: "/activities", label: t("nav.activities"), icon: Compass },
-    { to: "/stays", label: t("nav.stays"), icon: Hotel },
-    { to: "/coliving", label: t("nav.coliving"), icon: Home },
-    { to: "/packages", label: t("nav.packages"), icon: Package },
-    { to: "/flights", label: t("nav.flights"), icon: Plane },
     { to: "/ai-planner", label: t("nav.aiPlanner"), icon: Bot },
-    { to: "/trip-planner", label: t("nav.tripPlanner"), icon: Route },
-  ];
-  const moreLinks = [
-    { to: "/rentals", label: t("nav.rentals"), icon: Car },
+    { to: "/coliving", label: t("nav.coliving"), icon: Home },
     { to: "/esim", label: t("nav.esim"), icon: Smartphone },
-    { to: "/restaurants", label: t("nav.restaurants"), icon: UtensilsCrossed },
+    { to: "/flights", label: t("nav.flights"), icon: Plane },
     { to: "/insurance", label: t("nav.insurance"), icon: Shield },
+    { to: "/packages", label: t("nav.packages"), icon: Package },
+    { to: "/rentals", label: t("nav.rentals"), icon: Car },
+    { to: "/restaurants", label: t("nav.restaurants"), icon: UtensilsCrossed },
+    { to: "/stays", label: t("nav.stays"), icon: Hotel },
     { to: "/transfers", label: t("nav.transfers"), icon: Bus },
     { to: "/trains", label: t("nav.trains"), icon: TrainFront },
-  ];
-  const allLinks = [...mainLinks, ...moreLinks];
+    { to: "/trip-planner", label: t("nav.tripPlanner"), icon: Route },
+  ].sort((a, b) => a.label.localeCompare(b.label));
+  const mainLinks = allLinks.slice(0, 7);
+  const moreLinks = allLinks.slice(7);
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/70 backdrop-blur-2xl border-b border-border/50">
@@ -46,7 +45,7 @@ const Navbar = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2.5 shrink-0 group">
             <span className="text-xl font-display font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent transition-all group-hover:from-primary group-hover:to-accent">
-              👽 AlienTrip
+              👽 A Trip
             </span>
           </Link>
 
