@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { flightProviders, stayProviders, activityProviders, transportProviders, carRentalProviders, esimProviders, transferProviders, insuranceProviders, packageProviders, providerFavicon } from "@/lib/partnerLinks";
+import { flightProviders, stayProviders, activityProviders, transportProviders, carRentalProviders, esimProviders, transferProviders, insuranceProviders, packageProviders, cruiseProviders, campingProviders, luggageStorageProviders, providerFavicon } from "@/lib/partnerLinks";
 import { useI18n } from "@/lib/i18n";
 
 // Continuous marquee of real market partners — reinforces "we compare everything".

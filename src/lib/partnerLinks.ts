@@ -41,6 +41,8 @@ export const flightProviders: Provider[] = [
   { id: "wayaway", name: "WayAway", color: "#0EA5E9", domain: "wayaway.io", build: (c) => `https://www.wayaway.io/flights?destination=${enc(c.destination)}` },
   { id: "opodo", name: "Opodo", color: "#0B3B8C", domain: "opodo.es", build: (c) => `https://www.opodo.es/vuelos/?destino=${enc(c.destination)}` },
   { id: "edreams", name: "eDreams", color: "#E60A76", domain: "edreams.es", build: (c) => `https://www.edreams.es/vuelos/${enc(c.destination)}/` },
+  { id: "volagratis", name: "Volagratis", color: "#F6821F", domain: "volagratis.com", build: (c) => `https://www.volagratis.com/vuelos/${enc(c.destination)}/` },
+  { id: "travelpirata", name: "Aviasales", color: "#059669", domain: "aviasales.com", build: (c) => `https://www.aviasales.com/?destination=${enc(c.destination)}` },
 ];
 
 export const stayProviders: Provider[] = [
@@ -63,6 +65,9 @@ export const stayProviders: Provider[] = [
   { id: "hotels", name: "Hotels.com", color: "#D32F2F", domain: "hotels.com", build: (c) => `https://es.hotels.com/search.do?q-destination=${enc(c.destination)}` },
   { id: "paradiserefound", name: "Google Hoteles", color: "#34A853", domain: "google.com", build: (c) => `https://www.google.com/travel/hotels/${enc(c.destination)}?hl=es` },
   { id: "trivagohotels", name: "trivago Hoteles", color: "#007FA3", domain: "trivago.es", build: (c) => `https://www.trivago.es/hoteles/?query=${enc(c.destination)}` },
+  { id: "hotellook", name: "Aviasales Hoteles", color: "#F97316", domain: "aviasales.com", build: (c) => `https://www.aviasales.com/hotels?destination=${enc(c.destination)}` },
+  { id: "hotelscombined", name: "HotelsCombined", color: "#0EA5E9", domain: "hotelscombined.com", build: (c) => `https://www.hotelscombined.com/es/hotels/${enc(c.destination)}` },
+  { id: "agoda", name: "Agoda", color: "#FF4742", domain: "agoda.com", build: (c) => `https://www.agoda.com/es/es/search?city=${enc(c.destination)}` },
 ];
 
 export const activityProviders: Provider[] = [
@@ -144,4 +149,26 @@ export const colivingProviders: Provider[] = [
   { id: "nomador", name: "Nomador", color: "#84CC16", domain: "nomador.com", build: () => "https://nomador.com/" },
   { id: "spotahome", name: "Spotahome", color: "#FF4E50", domain: "spotahome.com", build: (c) => `https://www.spotahome.com/es/${enc(c.destination)}` },
   { id: "housinganywhere", name: "HousingAnywhere", color: "#0081C7", domain: "housinganywhere.com", build: (c) => `https://housinganywhere.com/es/s/${enc(c.destination)}` },
+];
+
+export const cruiseProviders: Provider[] = [
+  { id: "costacruceros", name: "Costa Cruceros", color: "#004A99", domain: "costacruceros.com", build: (c) => `https://www.costacruceros.com/destinos/${enc(c.destination || "mediterraneo")}.html` },
+  { id: "msccruises", name: "MSC Cruceros", color: "#002B5C", domain: "msccruises.es", build: (c) => `https://www.msccruises.es/destinos/?q=${enc(c.destination)}` },
+  { id: "royalcaribbean", name: "Royal Caribbean", color: "#0B3D91", domain: "royalcaribbean.com", build: (c) => `https://www.royalcaribbean.com/es-es/cruises/${enc(c.destination)}` },
+  { id: "norwegiancruise", name: "Norwegian Cruise Line", color: "#0B6E99", domain: "ncl.com", build: (c) => `https://www.ncl.com/es-es?destination=${enc(c.destination)}` },
+  { id: "carnival", name: "Carnival", color: "#0A2D5E", domain: "carnival.com", build: (c) => `https://www.carnival.com/cruise-to/${enc(c.destination)}` },
+];
+
+export const campingProviders: Provider[] = [
+  { id: "pitchup", name: "Pitchup", color: "#16A34A", domain: "pitchup.com", build: (c) => `https://www.pitchup.com/es/campsites/?q=${enc(c.destination)}` },
+  { id: "campspace", name: "Campspace", color: "#65A30D", domain: "campspace.com", build: (c) => `https://campspace.com/es/campgrounds?q=${enc(c.destination)}` },
+  { id: "hipcamp", name: "Hipcamp", color: "#3F7D3F", domain: "hipcamp.com", build: (c) => `https://hipcamp.com/es/discover/${enc(c.destination)}` },
+  { id: "thedyrt", name: "The Dyrt", color: "#2E7D32", domain: "thedyrt.com", build: (c) => `https://thedyrt.com/es/campgrounds?location=${enc(c.destination)}` },
+];
+
+export const luggageStorageProviders: Provider[] = [
+  { id: "radicalstorage", name: "Radical Storage", color: "#EF4444", domain: "radicalstorage.com", build: (c) => `https://radicalstorage.com/es/consignas/${enc(c.destination)}` },
+  { id: "stasher", name: "Stasher", color: "#2563EB", domain: "stasher.com", build: (c) => `https://stasher.com/es/${enc(c.destination)}` },
+  { id: "luggagehero", name: "LuggageHero", color: "#0D9488", domain: "luggagehero.com", build: (c) => `https://luggagehero.com/es/${enc(c.destination)}` },
+  { id: "vertoe", name: "Idealo", color: "#7C3AED", domain: "idealo.es", build: (c) => `https://www.idealo.es/ofertas/${enc(c.destination)}` },
 ];

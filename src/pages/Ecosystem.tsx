@@ -1,4 +1,4 @@
-import { ArrowUpRight, Bot, Coins, Sparkles, Globe, Route, ShieldCheck, Zap } from "lucide-react";
+import { ArrowUpRight, Bot, Coins, Sparkles, Globe, Route, ShieldCheck, Zap, BookOpen, Users, Network } from "lucide-react";
 import { Link } from "react-router-dom";
 import PageHeader from "@/components/layout/PageHeader";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
@@ -7,35 +7,35 @@ import { ECOSYSTEM } from "@/lib/ecosystem";
 const projects = [
   {
     name: "ACE",
-    tagline: "A Cash Energy",
+    tagline: "A Cash Energy · Juegos y minijuegos",
     url: "https://ace.alienflow.space",
     icon: Sparkles,
-    desc: "La capa creativa y económica del ecosistema AlienFlow: energía, arte y valor circulando entre los miembros de la comunidad.",
-    features: ["Arte y creatividad", "Economía comunitaria", "Eventos y experiencias"],
+    desc: "La capa de juego y energía del ecosistema: juegos, minijuegos y experiencias interactivas donde te diviertes y ganas recompensas dentro de la comunidad.",
+    features: ["Juegos y minijuegos", "Recompensas jugando", "Experiencias interactivas"],
   },
   {
     name: "ADEX",
-    tagline: "Exchange descentralizado",
+    tagline: "Exchange · Ingresos y mercados",
     url: "https://adex.alienflow.space",
     icon: Coins,
-    desc: "Intercambia tokens del ecosistema sin intermediarios y sin custodia: tus claves, tus activos. Gobernado por la DAO y con comisiones mínimas.",
-    features: ["Swap sin custodia", "Gobernanza DAO", "Bajas comisiones"],
+    desc: "El motor financiero descentralizado: genera ingresos y rendimientos, opera con activos digitales, sigue predicciones de mercado y comercia sin intermediarios.",
+    features: ["Generación de rendimientos", "Predicciones y mercados", "Activos digitales", "Swap sin custodia"],
   },
   {
     name: "AiTor",
-    tagline: "Inteligencia artificial",
+    tagline: "Inteligencia artificial polivalente",
     url: "https://aitor.alienflow.space",
     icon: Bot,
-    desc: "Nuestro asistente de IA. El mismo cerebro que te aconseja aquí en A Trip, disponible como chatbot independiente para responder a tus preguntas 24/7.",
-    features: ["Chat inteligente", "Recomendaciones de viaje", "Siempre activo"],
+    desc: "Mucho más que un asistente de viajes: análisis, automatización, investigación, escritura y resolución de dudas en tiempo real. El mismo cerebro que te aconseja aquí en A Trip, disponible como app independiente 24/7.",
+    features: ["Asistente de viajes", "Análisis e investigación", "Automatización", "Siempre activo"],
   },
   {
     name: "AlienFlow",
     tagline: "La DAO madre · Web 3/4/5",
     url: "https://alienflow.space",
     icon: Globe,
-    desc: "Organización de propiedad comunitaria que une BioFi, DeFi, DePIN, DeSci, ReFi y RWA en un solo ecosistema, con gobernanza abierta a los miembros.",
-    features: ["Academy", "Clubs", "CoNetWorKing"],
+    desc: "Organización autónoma y descentralizada que une BioFi, DeFi, DePIN, DeSci, ReFi y RWA en un solo ecosistema, con gobernanza abierta a los miembros.",
+    features: ["Gobernanza on-chain", "BioFi · DeFi · DePIN · DeSci · ReFi · RWA", "Comunidad global"],
   },
 ];
 
@@ -43,6 +43,30 @@ const ecosystemFacts = [
   { icon: Globe, value: "5", label: "proyectos conectados" },
   { icon: ShieldCheck, value: "6", label: "ejes: BioFi · DeFi · DePIN · DeSci · ReFi · RWA" },
   { icon: Zap, value: "24/7", label: "servicios siempre activos" },
+];
+
+const daoPrograms = [
+  {
+    name: "Academy",
+    url: "https://alienflow.space/academy",
+    icon: BookOpen,
+    desc: "Formación continua de la DAO: cursos y talleres sobre blockchain, DeFi, inteligencia artificial, sostenibilidad y desarrollo personal. Recursos gratuitos para miembros y abiertos a toda la comunidad.",
+    items: ["Cursos de blockchain y DeFi", "Talleres de IA y automatización", "Formación en sostenibilidad y ReFi", "Recursos y guías descargables"],
+  },
+  {
+    name: "Clubs",
+    url: "https://alienflow.space/clubs",
+    icon: Users,
+    desc: "Grupos temáticos dentro de la DAO donde los miembros se reúnen por intereses: inversiones, viajes, tecnología, arte, bienestar y más. Cada club organiza eventos, retos y proyectos propios.",
+    items: ["Clubs por intereses", "Eventos y retos", "Proyectos colaborativos", "Networking interno"],
+  },
+  {
+    name: "CoNetWorKing",
+    url: "https://alienflow.space/conetworking",
+    icon: Network,
+    desc: "El espacio de conexión profesional de la DAO: presenta tu proyecto, encuentra colaboradores, forma equipos y accede a oportunidades dentro del ecosistema y con partners externos.",
+    items: ["Presenta tu proyecto", "Encuentra colaboradores", "Oportunidades y partners", "Eventos de networking"],
+  },
 ];
 
 const Ecosystem = () => {
@@ -55,7 +79,7 @@ const Ecosystem = () => {
           icon={Globe}
           eyebrow="AlienFlowSpace DAO"
           title="Un universo, cinco proyectos"
-          subtitle="A Trip forma parte de AlienFlowSpace: una DAO de propiedad comunitaria que construye herramientas de viaje, economía, creatividad e inteligencia artificial."
+          subtitle="A Trip forma parte de AlienFlowSpace: una organización autónoma y descentralizada Web 3/4/5 que construye herramientas de viaje, economía, ocio e inteligencia artificial."
         />
 
         <div className="grid gap-6 md:grid-cols-3 mt-12">
@@ -97,6 +121,38 @@ const Ecosystem = () => {
               <div className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{f.label}</div>
             </div>
           ))}
+        </div>
+
+        {/* Academy / Clubs / CoNetWorKing — formación y comunidad */}
+        <div className="mt-16">
+          <h2 className="font-editorial text-3xl text-foreground mb-2">Aprende, conecta, participa</h2>
+          <p className="text-sm text-muted-foreground mb-8">La formación y la vida comunitaria de la DAO, abiertas a todos los miembros.</p>
+          <div className="grid gap-6 md:grid-cols-3">
+            {daoPrograms.map((prog, i) => (
+              <div key={prog.name} className="reveal-blur lux-card glass rounded-2xl p-6" style={{ transitionDelay: `${i * 80}ms` }}>
+                <div className="w-12 h-12 rounded-xl bg-gold/10 border border-gold/20 flex items-center justify-center mb-4">
+                  <prog.icon size={22} className="text-gold" />
+                </div>
+                <h3 className="font-editorial text-2xl text-foreground mb-2">{prog.name}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed mb-4">{prog.desc}</p>
+                <ul className="space-y-1.5 mb-4">
+                  {prog.items.map((item) => (
+                    <li key={item} className="flex items-center gap-2 text-xs text-muted-foreground">
+                      <span className="w-1 h-1 rounded-full bg-gold" /> {item}
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href={prog.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-xs text-primary hover:text-gold transition-colors"
+                >
+                  Visitar {prog.name} <ArrowUpRight size={13} />
+                </a>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Official DAO links */}
