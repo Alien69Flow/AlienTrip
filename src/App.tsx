@@ -6,7 +6,6 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { UserProvider } from "@/contexts/UserContext";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import Layout from "@/components/layout/Layout";
-import AitorBubble from "@/components/aitor/AitorBubble";
 import SearchResults from "./pages/SearchResults";
 import ScrollToTop from "@/components/ScrollToTop";
 import Dashboard from "./pages/Dashboard";
@@ -39,7 +38,6 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
-          <AitorBubble />
           <ScrollToTop />
           <Layout>
             <Routes>

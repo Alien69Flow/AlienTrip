@@ -3,7 +3,7 @@ import {
   Bot, Bus, Car, Compass, Home, Hotel,
   Package, Plane, Shield, Smartphone,
   TrainFront, UtensilsCrossed, Globe,
-  CreditCard, Lock, Headphones, Mail, BookOpen,
+  CreditCard, Lock, Headphones, Mail, BookOpen, CalendarDays,
 } from "lucide-react";
 import { ECOSYSTEM } from "@/lib/ecosystem";
 
@@ -17,6 +17,7 @@ const serviceLinks = [
 ];
 
 const moreServiceLinks = [
+  { to: "/events", label: "Eventos", icon: CalendarDays },
   { to: "/restaurants", label: "Restaurantes", icon: UtensilsCrossed },
   { to: "/insurance", label: "Seguros", icon: Shield },
   { to: "/transfers", label: "Transfers", icon: Bus },
@@ -106,21 +107,18 @@ const trustBadges = [
 const Footer = () => {
   return (
     <footer className="border-t border-border/50 bg-card/30 backdrop-blur-sm overflow-hidden">
-      {/* Giant typographic wordmark — editorial signature */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
-        <p className="font-editorial text-[18vw] sm:text-[11rem] leading-[0.85] font-light text-foreground/[0.07] select-none pointer-events-none text-center">
-          A Trip
-        </p>
-      </div>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        {/* Trust badges bar */}
-        <div className="flex flex-wrap justify-center gap-6 pb-12 mb-12 border-b border-border/30">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16">
+        {/* Trust badges bar — prominent guarantees */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 pb-12 mb-12 border-b border-border/30">
           {trustBadges.map((badge, i) => (
-            <div key={i} className="flex items-center gap-2 text-muted-foreground">
-              <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+            <div
+              key={i}
+              className="flex items-center gap-2.5 rounded-xl border border-gold/20 bg-gold/[0.06] px-3.5 py-3 hover:border-gold/40 transition-colors"
+            >
+              <div className="w-8 h-8 shrink-0 rounded-full bg-primary/15 flex items-center justify-center">
                 <badge.icon size={14} className="text-primary" />
               </div>
-              <span className="text-xs font-medium">{badge.text}</span>
+              <span className="text-xs font-medium text-foreground leading-snug">{badge.text}</span>
             </div>
           ))}
         </div>

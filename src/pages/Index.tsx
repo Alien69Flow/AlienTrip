@@ -64,6 +64,7 @@ const Index = () => {
       {/* Cinematic hero */}
       <div className="starfield relative min-h-[95vh] overflow-hidden flex items-center">
         <CosmicBackground />
+        <div className="absolute inset-0 bg-background/45" aria-hidden />
         <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 py-24">
           <div className="text-center max-w-6xl mx-auto space-y-8">
             <div className={fadeUp(loaded, "")}>
@@ -74,7 +75,7 @@ const Index = () => {
             </div>
 
             <h1
-              className={`font-editorial text-5xl sm:text-7xl md:text-8xl font-light text-foreground leading-[1.02] tracking-tight ${fadeUp(loaded, "delay-100")}`}
+              className={`font-editorial text-5xl sm:text-7xl md:text-8xl font-light text-foreground leading-[1.02] tracking-tight drop-shadow-[0_2px_18px_rgba(0,0,0,0.45)] ${fadeUp(loaded, "delay-100")}`}
             >
               {t("hero.title1")}
               <br />
@@ -82,7 +83,7 @@ const Index = () => {
             </h1>
 
             <p
-              className={`text-base sm:text-lg text-muted-foreground max-w-xl mx-auto ${fadeUp(loaded, "delay-200")}`}
+              className={`text-base sm:text-lg text-foreground/80 max-w-xl mx-auto drop-shadow-[0_1px_10px_rgba(0,0,0,0.4)] ${fadeUp(loaded, "delay-200")}`}
             >
               {t("hero.subtitle")}
             </p>
