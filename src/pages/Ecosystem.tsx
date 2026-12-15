@@ -2,22 +2,23 @@ import { ArrowUpRight, Bot, Coins, Sparkles, Globe, Route, ShieldCheck, Zap } fr
 import { Link } from "react-router-dom";
 import PageHeader from "@/components/layout/PageHeader";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
+import { ECOSYSTEM } from "@/lib/ecosystem";
 
 const projects = [
   {
     name: "ACE",
-    tagline: "Ecosistema creativo",
+    tagline: "A Cash Energy",
     url: "https://ace.alienflow.space",
     icon: Sparkles,
-    desc: "El estudio creativo de la DAO AlienFlow: diseño, arte digital y experiencias interactivas. Donde nacen las identidades visuales de todos nuestros proyectos.",
-    features: ["Diseño y branding", "Arte generativo", "Experiencias web"],
+    desc: "La capa creativa y económica del ecosistema AlienFlow: energía, arte y valor circulando entre los miembros de la comunidad.",
+    features: ["Arte y creatividad", "Economía comunitaria", "Eventos y experiencias"],
   },
   {
     name: "ADEX",
     tagline: "Exchange descentralizado",
     url: "https://adex.alienflow.space",
     icon: Coins,
-    desc: "Intercambio de criptomonedas sin intermediarios, gobernado por la comunidad. Comercia con total transparencia y participa en las decisiones del protocolo.",
+    desc: "Intercambia tokens del ecosistema sin intermediarios y sin custodia: tus claves, tus activos. Gobernado por la DAO y con comisiones mínimas.",
     features: ["Swap sin custodia", "Gobernanza DAO", "Bajas comisiones"],
   },
   {
@@ -26,21 +27,21 @@ const projects = [
     url: "https://aitor.alienflow.space",
     icon: Bot,
     desc: "Nuestro asistente de IA. El mismo cerebro que te aconseja aquí en A Trip, disponible como chatbot independiente para responder a tus preguntas 24/7.",
-    features: ["Chat inteligente", "Recomendaciones", "Siempre activo"],
+    features: ["Chat inteligente", "Recomendaciones de viaje", "Siempre activo"],
   },
   {
     name: "AlienFlow",
-    tagline: "La DAO madre",
+    tagline: "La DAO madre · Web 3/4/5",
     url: "https://alienflow.space",
     icon: Globe,
-    desc: "El corazón del ecosistema: la organización autónoma que coordina todos los proyectos, con academy, clubs y comunidad propietaria de la visión.",
-    features: ["Academy", "Clubs", "Co-Networking"],
+    desc: "Organización de propiedad comunitaria que une BioFi, DeFi, DePIN, DeSci, ReFi y RWA en un solo ecosistema, con gobernanza abierta a los miembros.",
+    features: ["Academy", "Clubs", "CoNetWorKing"],
   },
 ];
 
 const ecosystemFacts = [
   { icon: Globe, value: "5", label: "proyectos conectados" },
-  { icon: ShieldCheck, value: "DAO", label: "gobernado por la comunidad" },
+  { icon: ShieldCheck, value: "6", label: "ejes: BioFi · DeFi · DePIN · DeSci · ReFi · RWA" },
   { icon: Zap, value: "24/7", label: "servicios siempre activos" },
 ];
 
@@ -52,9 +53,9 @@ const Ecosystem = () => {
       <div ref={revealRef} className="max-w-6xl mx-auto">
         <PageHeader
           icon={Globe}
-          eyebrow="AlienFlow Ecosystem"
+          eyebrow="AlienFlowSpace DAO"
           title="Un universo, cinco proyectos"
-          subtitle="A Trip forma parte del ecosistema AlienFlow: una DAO que construye herramientas de viaje, creatividad, intercambio e inteligencia artificial."
+          subtitle="A Trip forma parte de AlienFlowSpace: una DAO de propiedad comunitaria que construye herramientas de viaje, economía, creatividad e inteligencia artificial."
         />
 
         <div className="grid gap-6 md:grid-cols-3 mt-12">
@@ -96,6 +97,58 @@ const Ecosystem = () => {
               <div className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{f.label}</div>
             </div>
           ))}
+        </div>
+
+        {/* Official DAO links */}
+        <div className="reveal-blur mt-12 glass rounded-2xl p-6">
+          <div className="grid gap-6 md:grid-cols-2">
+            <div>
+              <h3 className="font-mono-tech text-[10px] uppercase tracking-[0.25em] text-gold mb-3">Páginas oficiales de la DAO</h3>
+              <div className="flex flex-wrap gap-2">
+                {ECOSYSTEM.pages.map((p) => (
+                  <a
+                    key={p.name}
+                    href={p.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3 py-1.5 rounded-full bg-secondary/60 text-xs text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
+                  >
+                    {p.name}
+                  </a>
+                ))}
+                <a
+                  href={ECOSYSTEM.docs}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1.5 rounded-full bg-secondary/60 text-xs text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
+                >
+                  Documentación
+                </a>
+              </div>
+            </div>
+            <div>
+              <h3 className="font-mono-tech text-[10px] uppercase tracking-[0.25em] text-gold mb-3">Redes oficiales de la DAO</h3>
+              <div className="flex flex-wrap gap-2">
+                {ECOSYSTEM.socials.map((s) => (
+                  <a
+                    key={s.name}
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3 py-1.5 rounded-full bg-secondary/60 text-xs text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
+                  >
+                    {s.name}
+                  </a>
+                ))}
+                <a
+                  href={`mailto:${ECOSYSTEM.email}`}
+                  className="px-3 py-1.5 rounded-full bg-secondary/60 text-xs text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
+                >
+                  Contacto
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* CTA back to trip planning */}

@@ -35,6 +35,12 @@ export const flightProviders: Provider[] = [
   { id: "googleflights", name: "Google Vuelos", color: "#4285F4", domain: "google.com", build: (c) => `https://www.google.com/travel/flights?q=vuelos%20a%20${enc(c.destination)}` },
   { id: "ryanair", name: "Ryanair", color: "#073590", domain: "ryanair.com", build: () => "https://www.ryanair.com/es/es/vuelos-baratos" },
   { id: "momondo", name: "Momondo", color: "#E62A7B", domain: "momondo.es", build: (c) => `https://www.momondo.es/flight-search/${enc(c.destination)}` },
+  { id: "trivago", name: "trivago", color: "#007FA3", domain: "trivago.es", build: (c) => `https://www.trivago.es/sr?query=${enc(c.destination)}` },
+  { id: "jetcost", name: "Jetcost", color: "#1E40AF", domain: "jetcost.com", build: (c) => `https://www.jetcost.com/vuelos/baratos?aeropuerto_origen=&aeropuerto_destino=${enc(c.destination)}` },
+  { id: "kiwi", name: "Kiwi.com", color: "#00A991", domain: "kiwi.com", build: (c) => `https://www.kiwi.com/es/search/flights/${enc(c.destination)}` },
+  { id: "wayaway", name: "WayAway", color: "#0EA5E9", domain: "wayaway.io", build: (c) => `https://www.wayaway.io/flights?destination=${enc(c.destination)}` },
+  { id: "opodo", name: "Opodo", color: "#0B3B8C", domain: "opodo.es", build: (c) => `https://www.opodo.es/vuelos/?destino=${enc(c.destination)}` },
+  { id: "edreams", name: "eDreams", color: "#E60A76", domain: "edreams.es", build: (c) => `https://www.edreams.es/vuelos/${enc(c.destination)}/` },
 ];
 
 export const stayProviders: Provider[] = [
@@ -56,6 +62,7 @@ export const stayProviders: Provider[] = [
   { id: "hostelworld", name: "Hostelworld", color: "#F4511E", domain: "hostelworld.com", build: (c) => `https://www.hostelworld.com/find/hoteles/es/${enc(c.destination)}` },
   { id: "hotels", name: "Hotels.com", color: "#D32F2F", domain: "hotels.com", build: (c) => `https://es.hotels.com/search.do?q-destination=${enc(c.destination)}` },
   { id: "paradiserefound", name: "Google Hoteles", color: "#34A853", domain: "google.com", build: (c) => `https://www.google.com/travel/hotels/${enc(c.destination)}?hl=es` },
+  { id: "trivagohotels", name: "trivago Hoteles", color: "#007FA3", domain: "trivago.es", build: (c) => `https://www.trivago.es/hoteles/?query=${enc(c.destination)}` },
 ];
 
 export const activityProviders: Provider[] = [

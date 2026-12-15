@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { flightProviders, stayProviders, activityProviders, transportProviders, carRentalProviders, esimProviders, transferProviders, insuranceProviders, packageProviders } from "@/lib/partnerLinks";
+import { flightProviders, stayProviders, activityProviders, transportProviders, carRentalProviders, esimProviders, transferProviders, insuranceProviders, packageProviders, providerFavicon } from "@/lib/partnerLinks";
 import { useI18n } from "@/lib/i18n";
 
 // Continuous marquee of real market partners — reinforces "we compare everything".
@@ -21,11 +21,23 @@ const PartnerMarquee = () => {
               key={`${p.id}-${i}`}
               className="flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-background/60 border border-border/60 whitespace-nowrap"
             >
-              <span
-                className="w-6 h-6 rounded-md flex items-center justify-center text-[10px] font-bold text-white shrink-0"
-                style={{ background: p.color }}
-              >
-                {p.name.charAt(0)}
+              <span className="w-6 h-6 rounded-md bg-white/90 flex items-center justify-center overflow-hidden shrink-0">
+                <img
+                  src={providerFavicon(p.domain)}
+                  alt=""
+                  width={16}
+                  height={16}
+                  loading="lazy"
+                  className="w-4 h-4"
+                  onError={(e) => {
+                    const el = e.currentTarget;
+                    el.style.display = "none";
+                    el.parentElement?.appendChild(Object.assign(document.createElement("span"), {
+                      textContent: p.name.charAt(0),
+                      className: "text-[10px] font-bold text-foreground",
+                    }));
+                  }}
+                />
               </span>
               <span className="text-sm font-medium text-foreground/90">{p.name}</span>
             </div>

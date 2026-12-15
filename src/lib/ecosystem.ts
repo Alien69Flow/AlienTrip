@@ -1,14 +1,15 @@
 export const ECOSYSTEM = {
   name: "AlienFlowSpace DAO",
   website: "https://alienflow.space",
-  email: "info@alienflow.space",
+  email: "contact@alienflow.space",
   docs: "https://alienflowspace.gitbook.io/DAO",
+  tagline: "Comunidad Web 3/4/5: BioFi, DeFi, DePIN, DeSci, ReFi y RWA en un solo ecosistema, con gobernanza abierta a los miembros.",
   projects: [
-    { name: "AlienFlow", url: "https://alienflow.space", desc: "La DAO madre — academy, clubs y comunidad" },
-    { name: "Aitor", url: "https://aitor.alienflow.space", desc: "Asistente de IA para tus viajes" },
-    { name: "ADEX", url: "https://adex.alienflow.space", desc: "Exchange descentralizado sin custodia" },
-    { name: "ACE", url: "https://ace.alienflow.space", desc: "Estudio creativo y arte digital" },
-    { name: "ATrip", url: "https://atrip.alienflow.space", desc: "Esta super-app de viajes — comparador todo-en-uno" },
+    { name: "AlienFlow", url: "https://alienflow.space", desc: "La organización autónoma que gobierna el ecosistema, con tesorería comunitaria y votaciones on-chain." },
+    { name: "Aitor", url: "https://aitor.alienflow.space", desc: "Asistente de IA para travel hacking: rutas, presupuestos y consejos en tiempo real." },
+    { name: "ADEX", url: "https://adex.alienflow.space", desc: "Exchange descentralizado sin custodia para intercambiar tokens de la DAO." },
+    { name: "ACE", url: "https://ace.alienflow.space", desc: "A Cash Energy — la capa creativa y económica del ecosistema." },
+    { name: "ATrip", url: "https://atrip.alienflow.space", desc: "Esta super-app de viajes: comparador todo-en-uno con Aitor integrado." },
   ],
   pages: [
     { name: "Sobre la DAO", url: "https://alienflow.space/about" },

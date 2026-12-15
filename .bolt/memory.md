@@ -2,10 +2,11 @@
 
 ## Product intent & audience
 
-- App de planificación y reserva de viajes, ahora con nombre **"A Trip"** (antes AlienTrip; renombrado en logo, pie, metadatos y ficha compartida).
-- Usuario final busca destinos, consulta itinerarios y presupuestos, marca favoritos y realiza reservas.
+- App de planificación y reserva de viajes **"A Trip"** (antes AlienTrip): búsqueda de destinos, itinerarios, presupuestos, favoritos y reservas.
+- Comparadores de partners: ahora 70+ (65 originales + trivago, Jetcost, Kiwi.com, WayAway, Opodo, eDreams…), de vuelos, hoteles, trenes, actividades, coliving, eSIM, etc.
 - Asistente conversacional "Aitor" (respuestas preparadas, sin LLM externo por ahora).
-- Soporte multiidioma (6 idiomas) y comparadores/SEO que deben mantenerse intactos.
+- Multiidioma (6 idiomas), SEO y comparadores deben mantenerse intactos.
+- Marca vinculada a AlienFlowSpace DAO (ecosistema Web 3/4/5: BioFi, DeFi, DePIN, DeSci, ReFi, RWA).
 
 ## Brand personality & voice
 
@@ -14,30 +15,25 @@
 
 ## Visual design & UX direction
 
-- Rediseño "Cosmic Luxury" implementado, fusionando KERN Studio, Infinite Canvas/Void, Astralis y Maison Voyage.
-- Paleta final: verde neón = acción (botones, precios, indicadores); dorado champán = acento de lujo (titulares, estrellas, etiquetas, bordes hover); naranja quemado descartado; fondo azul noche profundo con textura de estrellas sutil.
-- Modo claro/oscuro con interruptor sol/luna; modo claro estilo papel cálido; recuerda preferencia y respeta la del dispositivo.
-- Tipografías por rol: Fraunces (titulares serif editorial), Space Grotesk (UI), mono (etiquetas, cifras, precios).
-- Portada: fondo cinematográfico con cuatro fotografías reales a pantalla completa (Tierra de noche, Vía Láctea sobre montañas, auroras boreales, desierto estrellado) en cross-fade + zoom lento cada 14 s, con textura de estrellas y capa de contraste para garantizar legibilidad del texto. Respeta `prefers-reduced-motion`. En modo claro mantiene foto con tinte claro. Sustituyó a la animación anterior de planeta/anillos, que tapaba los textos (lección: asegurar capa de contraste/z-index sobre fondos animados).
-- Héroe sobre el fondo: titular serif gigante, pasos numerados 01–04, estadísticas en serif dorado, destino destacado a sangre completa (Bali).
-- Pie de página: columna "Ecosistema" con enlaces a subdominios de la DAO (AlienFlow, Aitor, ADEX, ACE, A Trip) con descripciones explicativas (no de una palabra); columnas de comunidad, desarrollo y legal ordenadas alfabéticamente. Nav con selector de idioma y modo claro/oscuro.
-- Menús (top, desplegable "Más", móvil) ordenados alfabéticamente según idioma.
-- 11 páginas interiores con cabecera unificada (etiqueta mono dorada + titular serif + subtítulo) y tarjetas con elevación y borde dorado al hover.
-- Aitor: panel y burbuja con borde dorado, nombre en serif, mensajes en tipografía editorial.
-- Patrones preferidos: fondos animados cósmicos con imágenes reales de gran paisaje/espacio — el usuario valora mucho este recurso.
+- Paleta: verde neón = acción; dorado champán = acento de lujo (titulares, bordes hover, etiquetas); fondo azul noche con textura de estrellas. Modo claro/oscuro estilo papel cálido, respeta preferencia del dispositivo.
+- Tipografías: Fraunces (titulares serif), Space Grotesk (UI), mono (etiquetas, cifras, precios).
+- Portada: fondo cinematográfico con 4 fotos reales a pantalla completa en cross-fade + zoom lento (14 s), capa de contraste para legibilidad, `prefers-reduced-motion` respetado. Lección previa: siempre asegurar capa de contraste/z-index sobre fondos animados.
+- Insignia de portada "60+ providers…" ordenada alfabéticamente en los 6 idiomas; debajo marquee de partners con **logos oficiales reales** (favicons de DuckDuckGo; Google bloqueado por redirects; inicial de color como respaldo).
+- Pie de página: columna "La DAO" con páginas oficiales (Sobre la DAO, Academy, Clubs, CoNetWorKing, AlienTrip, Contacto, Documentación), redes sociales con iconos de marca reales (X, Telegram, Discord, Instagram, GitHub, Farcaster, Reddit, TikTok, Threads, Facebook), email de contacto y enlace destacado a AlienFlowSpace DAO. Columnas ordenadas alfabéticamente.
+- Página `/ecosystem`: tarjetas por subdominio con descripciones basadas en las webs reales de la DAO (ACE = "A Cash Energy", no estudio creativo; AlienFlow = comunidad Web 3/4/5 con gobernanza de miembros) + páginas oficiales y redes.
+- Menú rediseñado estilo editorial: logo con caja de icono y nombre en serif, enlaces en mayúsculas monoespaciadas con subrayado dorado animado en sección activa, barra compacta al scroll (64→56 px, fondo sólido y sombra), translúcida sobre el fondo cinematográfico, desplegables con borde dorado sutil.
+- Patrones preferidos: fondos cósmicos animados con imágenes reales; orden alfabético en menús y listas según idioma.
 
 ## Decisions, constraints & rationale
 
-- Backend: Supabase (cliente central). Tablas: viajes, reservas, favoritos, búsquedas, chat_Aitor. RLS activado.
-- Panel de usuario: pestaña "Reservas" separa reservas actuales/próximas del historial de pasadas, con detalle (tipo, fecha, precio, estado, viaje asociado). Pestaña "Perfil" permite editar nombre, foto, email y preferencias de viaje (etiquetas: playa, aventura, cultura, gastronomía, nómada digital…), persistidas en Supabase.
-- Logos de partners (65): favicons de DuckDuckGo elegidos porque el servicio de Google daba redirecciones que algunos navegadores bloquean. Inicial de color como respaldo si no carga.
-- Nueva página `/ecosystem` con tarjeta dedicada por subdominio: ACE (estudio creativo y arte digital), ADEX (exchange descentralizado sin custodia con gobernanza DAO), AiTor (asistente de IA), AlienFlow (DAO madre); cada una con descripción mejorada, puntos clave, estadísticas y enlace directo. Enlazada desde el pie ("Ver todo el ecosistema →").
-- Mantener toda la funcionalidad existente (comparadores de 65 proveedores, 6 idiomas, SEO, Aitor, favoritos/reservas/viajes persistentes) durante el rediseño.
-- Build debe compilar sin errores tras cada cambio; cambios en lotes escalonados.
-- Verde neón se conserva por preferencia del usuario; combinación dorado/verde sobre fondo oscuro validada.
+- Backend Supabase (tablas: viajes, reservas, favoritos, búsquedas, chat_Aitor; RLS activado). Panel de usuario: pestañas Reservas (actuales/próximas vs. historial) y Perfil (nombre, foto, email, preferencias de viaje persistidas).
+- Mantener toda la funcionalidad existente durante el rediseño; build sin errores tras cada cambio; cambios en lotes escalonados.
+- Correcciones de descripciones del ecosistema deben basarse en las páginas reales de la DAO, no en suposiciones.
+- Verde neón conservado por preferencia del usuario; dorado/verde sobre fondo oscuro validado.
 
 ## Open questions & assumptions
 
-- ¿Conectar un LLM real para Aitor? Próximo paso sugerido, pendiente de confirmación.
-- Verificar con el usuario si algún logo concreto de partner sigue sin cargar (pendiente de feedback).
-- Asumido: español como idioma principal; búsquedas registradas se usarán para analytics/recomendaciones.
+- ¿Conectar un LLM real para Aitor? Pendiente de confirmación.
+- Verificar con el usuario si algún logo de partner sigue sin cargar.
+- ¿Añadir más comparadores en categorías faltantes? Sugerido, sin respuesta aún.
+- Asumido: español como idioma principal; búsquedas registradas para analytics/recomendaciones.

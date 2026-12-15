@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
   Bot, Bus, Car, Compass, Home, Hotel,
@@ -17,9 +17,14 @@ const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  const navKey = (to: string) =>
-    `nav.${to === "/ai-planner" ? "aiPlanner" : to === "/trip-planner" ? "tripPlanner" : to.slice(1)}`;
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const allLinks = [
     { to: "/activities", label: t("nav.activities"), icon: Compass },
     { to: "/ai-planner", label: t("nav.aiPlanner"), icon: Bot },
@@ -39,33 +44,42 @@ const Navbar = () => {
   const moreLinks = allLinks.slice(7);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/70 backdrop-blur-2xl border-b border-border/50">
+    <nav
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "bg-background/85 backdrop-blur-2xl border-b border-border/50 shadow-lg shadow-background/40"
+          : "bg-gradient-to-b from-background/80 to-transparent"
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+        <div className={`flex items-center justify-between transition-all duration-300 ${scrolled ? "h-14" : "h-16"}`}>
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2.5 shrink-0 group">
-            <span className="text-xl font-display font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent transition-all group-hover:from-primary group-hover:to-accent">
-              👽 A Trip
+            <span className="w-9 h-9 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center text-base group-hover:scale-105 transition-transform">
+              👽
+            </span>
+            <span className="text-xl font-editorial font-medium tracking-tight text-foreground group-hover:text-primary transition-colors">
+              A Trip
             </span>
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden lg:flex items-center gap-1">
+          <div className="hidden lg:flex items-center gap-0.5">
             {mainLinks.map((link) => {
               const active = location.pathname === link.to;
               return (
                 <Link
                   key={link.to}
                   to={link.to}
-                  className="relative px-3.5 py-2 text-[13px] font-medium transition-all duration-200"
+                  className="relative px-3 py-1.5 text-[12px] uppercase tracking-[0.12em] font-mono-tech transition-all duration-200"
                 >
-                <span className={active ? "text-primary" : "text-muted-foreground hover:text-foreground"}>
-                  {link.label}
-                </span>
+                  <span className={active ? "text-primary" : "text-muted-foreground hover:text-foreground"}>
+                    {link.label}
+                  </span>
                   {active && (
                     <motion.span
                       layoutId="navbar-pill"
-                      className="absolute inset-0 rounded-full bg-primary/10"
+                      className="absolute inset-x-2 -bottom-0.5 h-px bg-gold"
                       transition={{ type: "spring", stiffness: 400, damping: 30 }}
                     />
                   )}
@@ -77,13 +91,13 @@ const Navbar = () => {
             <div className="relative">
               <button
                 onClick={() => setMoreOpen(!moreOpen)}
-                className={`flex items-center gap-1 px-3.5 py-2 text-[13px] font-medium transition-all duration-200 rounded-full ${
+                className={`flex items-center gap-1 px-3 py-1.5 text-[12px] uppercase tracking-[0.12em] font-mono-tech transition-all duration-200 rounded-full ${
                   moreLinks.some(l => location.pathname === l.to)
                     ? "text-primary bg-primary/10"
                     : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
                 }`}
               >
-                {t("nav.more")} <ChevronDown size={12} className={`transition-transform duration-200 ${moreOpen ? "rotate-180" : ""}`} />
+                {t("nav.more")} <ChevronDown size={11} className={`transition-transform duration-200 ${moreOpen ? "rotate-180" : ""}`} />
               </button>
               <AnimatePresence>
                 {moreOpen && (
@@ -94,7 +108,7 @@ const Navbar = () => {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: -4, scale: 0.97 }}
                       transition={{ duration: 0.15 }}
-                      className="absolute right-0 top-full mt-2 w-56 bg-popover/95 backdrop-blur-xl border border-border/50 rounded-2xl shadow-2xl shadow-background/50 p-2 z-50"
+                      className="absolute right-0 top-full mt-2 w-56 bg-popover/95 backdrop-blur-xl border border-gold/20 rounded-2xl shadow-2xl shadow-background/50 p-2 z-50"
                     >
                       {moreLinks.map((link) => {
                         const active = location.pathname === link.to;
@@ -122,16 +136,16 @@ const Navbar = () => {
           </div>
 
           {/* Auth buttons, language & Dashboard */}
-          <div className="hidden lg:flex items-center gap-2">
+          <div className="hidden lg:flex items-center gap-1.5">
             {/* Language switcher */}
-            <div className="relative mr-1">
+            <div className="relative">
               <button
                 onClick={() => setLangOpen(!langOpen)}
-                className="flex items-center gap-1.5 px-3 h-9 rounded-full text-[13px] font-medium text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors"
+                className="flex items-center gap-1.5 px-2.5 h-8 rounded-full text-[12px] font-medium text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors"
               >
-                <Globe size={15} />
+                <Globe size={14} />
                 {LANGS.find((l) => l.code === lang)?.flag}
-                <ChevronDown size={11} className={`transition-transform ${langOpen ? "rotate-180" : ""}`} />
+                <ChevronDown size={10} className={`transition-transform ${langOpen ? "rotate-180" : ""}`} />
               </button>
               <AnimatePresence>
                 {langOpen && (
@@ -166,15 +180,15 @@ const Navbar = () => {
               aria-label="Toggle theme"
               className="p-2 text-muted-foreground hover:text-gold hover:bg-secondary/50 rounded-full transition-colors"
             >
-              {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+              {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
             </button>
-            <Link to="/dashboard" className="p-2 text-muted-foreground hover:text-foreground hover:bg-secondary/50 rounded-full transition-colors mr-2">
-              <User size={20} />
+            <Link to="/dashboard" aria-label="Panel de usuario" className="p-2 text-muted-foreground hover:text-foreground hover:bg-secondary/50 rounded-full transition-colors">
+              <User size={19} />
             </Link>
-            <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground text-[13px] h-9 rounded-full px-4">
+            <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground text-[12px] h-8 rounded-full px-3.5">
               {t("nav.signin")}
             </Button>
-            <Button size="sm" className="neon-glow h-9 text-[13px] rounded-full px-5">
+            <Button size="sm" className="neon-glow h-8 text-[12px] rounded-full px-4">
               {t("nav.signup")}
             </Button>
           </div>
