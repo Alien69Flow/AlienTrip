@@ -32,7 +32,7 @@ const messages: Record<Lang, Record<string, string>> = {
     "nav.signin": "Sign in",
     "nav.signup": "Sign up",
     "nav.profile": "My Profile",
-    "hero.badge": "60+ providers · Activities · Coliving · eSIM · Flights · Hotels · Trains and more",
+    "hero.badge": "70+ providers · Activities · Coliving · eSIM · Flights · Hotels · Trains and more",
     "hero.title1": "We compare everything.",
     "hero.title2": "You just travel.",
     "hero.subtitle":
@@ -60,7 +60,7 @@ const messages: Record<Lang, Record<string, string>> = {
     "trending.title": "Trending destinations",
     "trending.subtitle": "The most searched destinations by our community",
     "categories.title": "Everything you need",
-    "categories.subtitle": "12 services in one platform to plan, compare and book",
+    "categories.subtitle": "Every travel service in one platform — plan, compare and book",
     "cta.title": "Don't know where to go? Ask Aitor.",
     "cta.subtitle":
       "Tell me your budget and your mood, and I'll suggest destination, itinerary and cost breakdown in seconds. No signup, free.",
@@ -91,7 +91,7 @@ const messages: Record<Lang, Record<string, string>> = {
     "nav.signin": "Iniciar sesión",
     "nav.signup": "Registrarse",
     "nav.profile": "Mi Perfil",
-    "hero.badge": "60+ proveedores · Actividades · Coliving · eSIM · Vuelos · Hoteles · Trenes y más",
+    "hero.badge": "70+ proveedores · Actividades · Coliving · eSIM · Vuelos · Hoteles · Trenes y más",
     "hero.title1": "Comparamos todo.",
     "hero.title2": "Tú solo viajas.",
     "hero.subtitle":
@@ -119,7 +119,7 @@ const messages: Record<Lang, Record<string, string>> = {
     "trending.title": "Destinos Trending",
     "trending.subtitle": "Los destinos más buscados por nuestra comunidad",
     "categories.title": "Todo lo que necesitas",
-    "categories.subtitle": "12 servicios en una sola plataforma para planificar, comparar y reservar",
+    "categories.subtitle": "Todos los servicios de viaje en una sola plataforma para planificar, comparar y reservar",
     "cta.title": "¿No sabes dónde ir? Pregúntale a Aitor.",
     "cta.subtitle":
       "Dime tu presupuesto y tus ganas, y te propongo destino, itinerario y coste desglosado en segundos. Sin registro y gratis.",
@@ -150,7 +150,7 @@ const messages: Record<Lang, Record<string, string>> = {
     "nav.signin": "Se connecter",
     "nav.signup": "S'inscrire",
     "nav.profile": "Mon profil",
-    "hero.badge": "60+ partenaires · Activités · Coliving · eSIM · Vols · Hôtels · Trains et plus",
+    "hero.badge": "70+ partenaires · Activités · Coliving · eSIM · Vols · Hôtels · Trains et plus",
     "hero.title1": "On compare tout.",
     "hero.title2": "Vous voyagez.",
     "hero.subtitle":
@@ -178,7 +178,7 @@ const messages: Record<Lang, Record<string, string>> = {
     "trending.title": "Destinations tendance",
     "trending.subtitle": "Les destinations les plus recherchées par notre communauté",
     "categories.title": "Tout ce qu'il vous faut",
-    "categories.subtitle": "12 services sur une seule plateforme pour planifier, comparer et réserver",
+    "categories.subtitle": "Tous les services de voyage sur une seule plateforme pour planifier, comparer et réserver",
     "cta.title": "Vous ne savez pas où aller ? Demandez à Aitor.",
     "cta.subtitle":
       "Dites-moi votre budget et vos envies, et je vous propose destination, itinéraire et budget détaillé en quelques secondes. Sans inscription, gratuit.",
@@ -209,7 +209,7 @@ const messages: Record<Lang, Record<string, string>> = {
     "nav.signin": "Entrar",
     "nav.signup": "Cadastrar",
     "nav.profile": "Meu perfil",
-    "hero.badge": "60+ parceiros · Atividades · Coliving · eSIM · Voos · Hotéis · Trens e mais",
+    "hero.badge": "70+ parceiros · Atividades · Coliving · eSIM · Voos · Hotéis · Trens e mais",
     "hero.title1": "Comparamos tudo.",
     "hero.title2": "Você só viaja.",
     "hero.subtitle":
@@ -237,7 +237,7 @@ const messages: Record<Lang, Record<string, string>> = {
     "trending.title": "Destinos em alta",
     "trending.subtitle": "Os destinos mais buscados pela nossa comunidade",
     "categories.title": "Tudo o que você precisa",
-    "categories.subtitle": "12 serviços em uma só plataforma para planejar, comparar e reservar",
+    "categories.subtitle": "Todos os serviços de viagem em uma só plataforma para planejar, comparar e reservar",
     "cta.title": "Não sabe para onde ir? Pergunte ao Aitor.",
     "cta.subtitle":
       "Diga seu orçamento e suas vontades, e eu sugiro destino, roteiro e custo detalhado em segundos. Sem cadastro, grátis.",
@@ -268,7 +268,7 @@ const messages: Record<Lang, Record<string, string>> = {
     "nav.signin": "登录",
     "nav.signup": "注册",
     "nav.profile": "我的资料",
-    "hero.badge": "60+ 家供应商 · 活动 · 共享居住 · eSIM · 机票 · 酒店 · 火车 等",
+    "hero.badge": "70+ 家供应商 · 活动 · 共享居住 · eSIM · 机票 · 酒店 · 火车 等",
     "hero.title1": "我们全网比价。",
     "hero.title2": "你只管出发。",
     "hero.subtitle":
@@ -296,7 +296,7 @@ const messages: Record<Lang, Record<string, string>> = {
     "trending.title": "热门目的地",
     "trending.subtitle": "我们社区搜索最多的目的地",
     "categories.title": "你需要的一切",
-    "categories.subtitle": "一个平台上的 12 项服务，规划、比价、预订",
+    "categories.subtitle": "一个平台上的所有旅行服务，规划、比价、预订",
     "cta.title": "不知道去哪？问问 Aitor。",
     "cta.subtitle":
       "告诉我你的预算和心情，几秒内为你提供目的地、行程和详细费用。免注册，免费。",
@@ -327,7 +327,7 @@ const messages: Record<Lang, Record<string, string>> = {
     "nav.signin": "साइन इन",
     "nav.signup": "साइन अप",
     "nav.profile": "मेरी प्रोफ़ाइल",
-    "hero.badge": "60+ प्रदाता · गतिविधियाँ · कोलिविंग · eSIM · फ्लाइट्स · होटल · ट्रेनें और भी बहुत कुछ",
+    "hero.badge": "70+ प्रदाता · गतिविधियाँ · कोलिविंग · eSIM · फ्लाइट्स · होटल · ट्रेनें और भी बहुत कुछ",
     "hero.title1": "हम सबकी तुलना करते हैं।",
     "hero.title2": "आप बस यात्रा करें।",
     "hero.subtitle":
@@ -355,7 +355,7 @@ const messages: Record<Lang, Record<string, string>> = {
     "trending.title": "ट्रेंडिंग गंतव्य",
     "trending.subtitle": "हमारे समुदाय द्वारा सबसे अधिक खोजे गए गंतव्य",
     "categories.title": "आपको जो कुछ भी चाहिए",
-    "categories.subtitle": "योजना, तुलना और बुकिंग के लिए एक ही प्लेटफ़ॉर्म पर 12 सेवाएँ",
+    "categories.subtitle": "एक ही प्लेटफ़ॉर्म पर सभी यात्रा सेवाएँ — योजना, तुलना और बुकिंग",
     "cta.title": "पता नहीं कहाँ जाना है? Aitor से पूछें।",
     "cta.subtitle":
       "अपना बजट और पसंद बताइए, और मैं कुछ ही सेकंड में गंतव्य, यात्रा कार्यक्रम और विस्तृत लागत सुझाऊँगा। बिना रजिस्ट्रेशन, मुफ़्त।",
