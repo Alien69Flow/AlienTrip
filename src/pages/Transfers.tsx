@@ -2,6 +2,7 @@ import { Bus, MapPin, Clock, Star, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import ProviderGrid from "@/components/search/ProviderGrid";
+import PageHeader from "@/components/layout/PageHeader";
 import { transferProviders } from "@/lib/partnerLinks";
 
 const mockTransfers = [
@@ -16,17 +17,18 @@ const mockTransfers = [
 const Transfers = () => (
   <div className="min-h-screen py-12 px-4">
     <div className="max-w-6xl mx-auto">
-      <div className="flex items-center gap-3 mb-2">
-        <Bus className="text-indigo-400" size={28} />
-        <h1 className="text-3xl font-display font-bold text-foreground">Transfers</h1>
-      </div>
-      <p className="text-muted-foreground mb-8">Traslados aeropuerto-ciudad sin complicaciones</p>
+      <PageHeader
+        icon={Bus}
+        eyebrow="Airport Transfers"
+        title="Transfers"
+        subtitle="Traslados aeropuerto-ciudad sin complicaciones"
+      />
 
       <ProviderGrid providers={transferProviders} />
 
-      <div className="flex items-center gap-2 mt-12 mb-4">
-        <h2 className="text-lg font-display font-bold text-foreground">Inspiración</h2>
-        <span className="text-[10px] px-2 py-0.5 rounded-full bg-secondary/60 text-muted-foreground">demo</span>
+      <div className="flex items-center gap-2 mt-14 mb-5">
+        <h2 className="font-editorial text-2xl text-foreground">Inspiración</h2>
+        <span className="font-mono-tech text-[10px] px-2 py-0.5 rounded-full bg-secondary/60 text-muted-foreground">demo</span>
       </div>
 
       <div className="space-y-4">

@@ -128,7 +128,7 @@ const AitorBubble = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="fixed bottom-24 right-5 z-[60] w-[calc(100vw-2.5rem)] sm:w-[400px] h-[540px] max-h-[calc(100vh-8rem)] rounded-2xl overflow-hidden glass border-none shadow-2xl shadow-primary/20 flex flex-col"
+            className="fixed bottom-24 right-5 z-[60] w-[calc(100vw-2.5rem)] sm:w-[400px] h-[540px] max-h-[calc(100vh-8rem)] rounded-3xl overflow-hidden glass border-gold/20 shadow-2xl shadow-gold/10 flex flex-col"
           >
             {/* Header */}
             <div className="flex items-center justify-between px-4 py-3 border-b border-border/50 bg-background/60 backdrop-blur-xl">
@@ -137,8 +137,8 @@ const AitorBubble = () => {
                   <Bot size={18} className="text-primary" />
                 </div>
                 <div>
-                  <p className="text-sm font-display font-bold text-foreground leading-none">Aitor</p>
-                  <p className="text-[11px] text-muted-foreground mt-0.5">
+                  <p className="font-editorial text-base text-foreground leading-none">Aitor</p>
+                  <p className="font-mono-tech text-[10px] tracking-wider uppercase text-gold mt-1">
                     IA de AlienFlowSpace · en línea
                   </p>
                 </div>
@@ -161,8 +161,8 @@ const AitorBubble = () => {
                     className={`max-w-[85%] px-3.5 py-2.5 rounded-2xl text-sm leading-relaxed whitespace-pre-wrap ${
                       m.role === "user"
                         ? "ml-auto bg-primary text-primary-foreground rounded-br-sm"
-                        : "mr-auto bg-secondary/70 text-foreground rounded-bl-sm"
-                    }`}
+                        : "mr-auto bg-secondary/70 text-foreground rounded-bl-sm font-editorial"
+                    }`}*
                   >
                     {m.content ||
                       (loading && i === messages.length - 1 ? "…" : m.content)}

@@ -1,8 +1,9 @@
-import { Plane, ArrowRight, Clock, Star, SearchX } from "lucide-react";
+import { Plane, ArrowRight, Clock, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import ProviderGrid from "@/components/search/ProviderGrid";
+import PageHeader from "@/components/layout/PageHeader";
 import { flightProviders } from "@/lib/partnerLinks";
 
 const mockFlights = [
@@ -17,21 +18,18 @@ const mockFlights = [
 const Flights = () => (
   <div className="min-h-screen py-12 px-4">
     <div className="max-w-6xl mx-auto">
-      <div className="flex items-center gap-3 mb-2">
-        <Plane className="text-blue-400" size={28} />
-        <h1 className="text-3xl font-display font-bold text-foreground">Vuelos</h1>
-      </div>
-      <p className="text-muted-foreground mb-8">Compara precios reales en vivo con nuestros proveedores</p>
-
-      <ProviderGrid
-        title="Compara precios reales ahora"
-        subtitle="Cada botón abre la búsqueda en vivo del proveedor con tu destino — precios y disponibilidad reales del mercado"
-        providers={flightProviders}
+      <PageHeader
+        icon={Plane}
+        eyebrow="Flight Comparison"
+        title="Vuelos"
+        subtitle="Compara precios reales en vivo con nuestros proveedores"
       />
 
-      <div className="flex items-center gap-2 mt-12 mb-4">
-        <h2 className="text-lg font-display font-bold text-foreground">Ejemplos de rutas populares</h2>
-        <span className="text-[10px] px-2 py-0.5 rounded-full bg-secondary/60 text-muted-foreground">demo</span>
+      <ProviderGrid providers={flightProviders} />
+
+      <div className="flex items-center gap-2 mt-14 mb-5">
+        <h2 className="font-editorial text-2xl text-foreground">Rutas populares</h2>
+        <span className="font-mono-tech text-[10px] px-2 py-0.5 rounded-full bg-secondary/60 text-muted-foreground">demo</span>
       </div>
 
       <div className="space-y-4">
@@ -50,7 +48,7 @@ const Flights = () => (
               <div>
                 <p className="font-semibold text-foreground">{f.airline}</p>
                 <div className="flex items-center gap-1 text-xs text-muted-foreground">
-                  <Star size={12} className="text-yellow-400 fill-yellow-400" /> {f.rating}
+                  <Star size={12} className="text-gold fill-gold" /> {f.rating}
                 </div>
               </div>
             </div>

@@ -2,6 +2,7 @@ import { Shield, Heart, Plane, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import ProviderGrid from "@/components/search/ProviderGrid";
+import PageHeader from "@/components/layout/PageHeader";
 import { insuranceProviders } from "@/lib/partnerLinks";
 
 const mockInsurance = [
@@ -16,17 +17,18 @@ const mockInsurance = [
 const Insurance = () => (
   <div className="min-h-screen py-12 px-4">
     <div className="max-w-6xl mx-auto">
-      <div className="flex items-center gap-3 mb-2">
-        <Shield className="text-emerald-400" size={28} />
-        <h1 className="text-3xl font-display font-bold text-foreground">Seguros de viaje</h1>
-      </div>
-      <p className="text-muted-foreground mb-8">Viaja protegido con los mejores seguros comparados</p>
+      <PageHeader
+        icon={Shield}
+        eyebrow="Travel Insurance"
+        title="Seguros de viaje"
+        subtitle="Viaja protegido con los mejores seguros comparados"
+      />
 
       <ProviderGrid providers={insuranceProviders} />
 
-      <div className="flex items-center gap-2 mt-12 mb-4">
-        <h2 className="text-lg font-display font-bold text-foreground">Planes de ejemplo</h2>
-        <span className="text-[10px] px-2 py-0.5 rounded-full bg-secondary/60 text-muted-foreground">demo</span>
+      <div className="flex items-center gap-2 mt-14 mb-5">
+        <h2 className="font-editorial text-2xl text-foreground">Planes de ejemplo</h2>
+        <span className="font-mono-tech text-[10px] px-2 py-0.5 rounded-full bg-secondary/60 text-muted-foreground">demo</span>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

@@ -8,6 +8,7 @@ import { FilterBar, ViewMode } from "@/components/filters/FilterBar";
 import { MapView } from "@/components/filters/MapView";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import ProviderGrid from "@/components/search/ProviderGrid";
+import PageHeader from "@/components/layout/PageHeader";
 import { stayProviders } from "@/lib/partnerLinks";
 import { BookingModal } from "@/components/booking/BookingModal";
 
@@ -117,26 +118,25 @@ const Stays = () => {
   return (
     <div className="min-h-screen py-12 px-4">
       <div className="max-w-7xl mx-auto">
-        <div className="flex items-center gap-3 mb-2">
-          <Hotel className="text-amber-400" size={28} />
-          <h1 className="text-3xl font-display font-bold text-foreground">Alojamiento</h1>
-        </div>
-        <p className="text-muted-foreground mb-8">
-          Hoteles, hostels, apartamentos y experiencias únicas
-          {destination && (
-            <> — resultados para <span className="text-foreground font-medium">{destination}</span></>
-          )}
-        </p>
-
-        <ProviderGrid
-          title="Compara precios reales ahora"
-          subtitle="Disponibilidad y tarifas en vivo de Airbnb, Booking.com, Expedia y más — con tu destino ya buscado"
-          providers={stayProviders}
+        <PageHeader
+          icon={Hotel}
+          eyebrow="Stays"
+          title="Alojamiento"
+          subtitle={
+            <>
+              Hoteles, hostels, apartamentos y experiencias únicas
+              {destination && (
+                <> — resultados para <span className="text-foreground font-medium">{destination}</span></>
+              )}
+            </>
+          }
         />
 
-        <div className="flex items-center gap-2 mt-10 mb-4">
-          <h2 className="text-lg font-display font-bold text-foreground">Inspiración</h2>
-          <span className="text-[10px] px-2 py-0.5 rounded-full bg-secondary/60 text-muted-foreground">demo</span>
+        <ProviderGrid providers={stayProviders} />
+
+        <div className="flex items-center gap-2 mt-12 mb-5">
+          <h2 className="font-editorial text-2xl text-foreground">Inspiración</h2>
+          <span className="font-mono-tech text-[10px] px-2 py-0.5 rounded-full bg-secondary/60 text-muted-foreground">demo</span>
         </div>
 
         <FilterBar 
