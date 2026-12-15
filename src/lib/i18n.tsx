@@ -71,6 +71,9 @@ const messages: Record<Lang, Record<string, string>> = {
     "providers.book.sub": "Live offers and availability from GetYourGuide, Civitatis, Viator and more — with your destination already searched",
     "demo": "demo",
     "inspiration": "Inspiration",
+    "testimonials.eyebrow": "Community",
+    "testimonials.title": "Travelers who compare with us",
+    "testimonials.subtitle": "Real opinions from travelers and DAO members using our comparators and tools every day",
     "footer.rights": "All rights reserved.",
   },
   es: {
@@ -130,6 +133,9 @@ const messages: Record<Lang, Record<string, string>> = {
     "providers.book.sub": "Ofertas y disponibilidad en vivo de GetYourGuide, Civitatis, Viator y más — con tu destino ya buscado",
     "demo": "demo",
     "inspiration": "Inspiración",
+    "testimonials.eyebrow": "Comunidad",
+    "testimonials.title": "Viajeros que comparan con nosotros",
+    "testimonials.subtitle": "Opiniones reales de viajeros y miembros de la DAO que usan nuestros comparadores y herramientas a diario",
     "footer.rights": "Todos los derechos reservados.",
   },
   fr: {
@@ -189,6 +195,9 @@ const messages: Record<Lang, Record<string, string>> = {
     "providers.book.sub": "Offres et disponibilité en direct de GetYourGuide, Civitatis, Viator et plus — avec votre destination déjà recherchée",
     "demo": "démo",
     "inspiration": "Inspiration",
+    "testimonials.eyebrow": "Communauté",
+    "testimonials.title": "Des voyageurs qui comparent avec nous",
+    "testimonials.subtitle": "Avis réels de voyageurs et membres de la DAO qui utilisent nos comparateurs et outils au quotidien",
     "footer.rights": "Tous droits réservés.",
   },
   pt: {
@@ -248,6 +257,9 @@ const messages: Record<Lang, Record<string, string>> = {
     "providers.book.sub": "Ofertas e disponibilidade ao vivo de GetYourGuide, Civitatis, Viator e mais — com seu destino já buscado",
     "demo": "demo",
     "inspiration": "Inspiração",
+    "testimonials.eyebrow": "Comunidade",
+    "testimonials.title": "Viajantes que comparam connosco",
+    "testimonials.subtitle": "Opiniões reais de viajantes e membros da DAO que usam nossos comparadores e ferramentas diariamente",
     "footer.rights": "Todos os direitos reservados.",
   },
   zh: {
@@ -307,6 +319,9 @@ const messages: Record<Lang, Record<string, string>> = {
     "providers.book.sub": "GetYourGuide、Civitatis、Viator 等的实时优惠和库存 — 已为你填好目的地",
     "demo": "示例",
     "inspiration": "灵感",
+    "testimonials.eyebrow": "社区",
+    "testimonials.title": "与我们比价的旅行者",
+    "testimonials.subtitle": "旅行者和 DAO 成员每天使用我们比价工具的真实评价",
     "footer.rights": "版权所有。",
   },
   hi: {
@@ -366,6 +381,9 @@ const messages: Record<Lang, Record<string, string>> = {
     "providers.book.sub": "GetYourGuide, Civitatis, Viator और अधिक की लाइव ऑफ़र और उपलब्धता — आपका गंतव्य पहले से भरा हुआ",
     "demo": "डेमो",
     "inspiration": "प्रेरणा",
+    "testimonials.eyebrow": "समुदाय",
+    "testimonials.title": "हमारे साथ तुलना करने वाले यात्री",
+    "testimonials.subtitle": "हमारे तुलना उपकरण रोज़ इस्तेमाल करने वाले यात्रियों और DAO सदस्यों की असली राय",
     "footer.rights": "सर्वाधिकार सुरक्षित।",
   },
 };

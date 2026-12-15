@@ -9,9 +9,9 @@ export const ECOSYSTEM = {
   youtube: "https://youtube.com/@alienflowspace",
   projects: [
     { name: "AlienFlow", url: "https://alienflow.space", desc: "La organización autónoma y descentralizada que gobierna el ecosistema, con tesorería comunitaria y votaciones on-chain." },
-    { name: "Aitor", url: "https://aitor.alienflow.space", desc: "Asistente de IA polivalente: travel hacking, análisis, automatización y consejo en tiempo real." },
-    { name: "ADEX", url: "https://adex.alienflow.space", desc: "Exchange descentralizado para generar ingresos: rendimientos, predicciones, activos digitales y mercados." },
-    { name: "ACE", url: "https://ace.alienflow.space", desc: "A Cash Energy — juegos, minijuegos y experiencias interactivas con recompensas." },
+    { name: "Aitor", url: "https://aitor.alienflow.space", desc: "IA polivalente con módulos para todo: Agents, Alien, Cosmos, Globe, Games, Markets, Predictions y System — asistente, análisis, automatización y mercados en una sola app." },
+    { name: "ADEX", url: "https://adex.alienflow.space", desc: "Exchange descentralizado para generar ingresos: rendimientos, predicciones, mercados, activos digitales y swap sin custodia." },
+    { name: "ACE", url: "https://ace.alienflow.space", desc: "A Cash Energy — juegos, minijuegos, arte y creatividad, competiciones de esports y GameFi con dinero y premios reales, y merch." },
     { name: "ATrip", url: "https://atrip.alienflow.space", desc: "Esta super-app de viajes: comparador todo-en-uno con Aitor integrado." },
   ],
   pages: [

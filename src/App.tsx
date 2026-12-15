@@ -27,6 +27,7 @@ import Stays from "./pages/Stays";
 import Trains from "./pages/Trains";
 import Transfers from "./pages/Transfers";
 import Ecosystem from "./pages/Ecosystem";
+import Events from "./pages/Events";
 
 const queryClient = new QueryClient();
 
@@ -44,6 +45,7 @@ const App = () => (
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/ecosystem" element={<Ecosystem />} />
+              <Route path="/events" element={<Events />} />
               <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/ai-planner" element={<AiPlanner />} />
             <Route path="/activities" element={<Activities />} />

@@ -2,30 +2,35 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   Bot, Bus, Car, Compass, Home, Hotel,
-  Package, Plane, Shield, Smartphone,
+  Package, Plane, Route, Shield, Smartphone,
   TrainFront, UtensilsCrossed,
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 
 const categories = [
-  { to: "/activities", icon: Compass, desc: "Tours y experiencias locales", iconColor: "text-rose-400" },
-  { to: "/ai-planner", icon: Bot, desc: "Planifica con inteligencia artificial", iconColor: "text-primary", isNew: true },
-  { to: "/stays", icon: Hotel, desc: "Hoteles, hostels y apartamentos", iconColor: "text-amber-400" },
-  { to: "/rentals", icon: Car, desc: "Coches, motos y bicicletas", iconColor: "text-purple-400" },
-  { to: "/coliving", icon: Home, desc: "Vive con comunidades globales", iconColor: "text-green-400" },
-  { to: "/esim", icon: Smartphone, desc: "Conectividad instantánea", iconColor: "text-teal-400", isNew: true },
-  { to: "/packages", icon: Package, desc: "Vuelo + hotel combinados", iconColor: "text-violet-400" },
-  { to: "/restaurants", icon: UtensilsCrossed, desc: "Gastronomía en cada destino", iconColor: "text-orange-400", isNew: true },
-  { to: "/insurance", icon: Shield, desc: "Viaja siempre protegido", iconColor: "text-emerald-400", isNew: true },
-  { to: "/transfers", icon: Bus, desc: "Traslados aeropuerto-ciudad", iconColor: "text-indigo-400", isNew: true },
-  { to: "/trains", icon: TrainFront, desc: "Trenes y buses por Europa", iconColor: "text-sky-400", isNew: true },
-  { to: "/flights", icon: Plane, desc: "Compara cientos de aerolíneas", iconColor: "text-blue-400" },
+  { to: "/activities", icon: Compass, desc: "Tours, museos y experiencias locales", iconColor: "text-rose-400" },
+  { to: "/ai-planner", icon: Bot, desc: "Plan and book with your AI copilot", iconColor: "text-primary", isNew: true },
+  { to: "/coliving", icon: Home, desc: "Live and work with global communities", iconColor: "text-green-400" },
+  { to: "/esim", icon: Smartphone, desc: "Instant data in 190+ countries", iconColor: "text-teal-400", isNew: true },
+  { to: "/flights", icon: Plane, desc: "Compare hundreds of airlines live", iconColor: "text-blue-400" },
+  { to: "/insurance", icon: Shield, desc: "Travel medical and trip cover", iconColor: "text-emerald-400", isNew: true },
+  { to: "/packages", icon: Package, desc: "Flight + hotel bundles, cheaper", iconColor: "text-violet-400" },
+  { to: "/rentals", icon: Car, desc: "Cars, vans and bikes on demand", iconColor: "text-purple-400" },
+  { to: "/restaurants", icon: UtensilsCrossed, desc: "Tables at the best tables in town", iconColor: "text-orange-400", isNew: true },
+  { to: "/stays", icon: Hotel, desc: "Hotels, hostels and apartments", iconColor: "text-amber-400" },
+  { to: "/transfers", icon: Bus, desc: "Airport and city transfers", iconColor: "text-indigo-400", isNew: true },
+  { to: "/trains", icon: TrainFront, desc: "Trains and buses across Europe", iconColor: "text-sky-400", isNew: true },
+  { to: "/trip-planner", icon: Route, desc: "Itineraries, budgets and maps", iconColor: "text-gold" },
 ];
 
 const CategoryShowcase = () => {
   const { t } = useI18n();
   const catKey = (to: string) =>
     `nav.${to === "/ai-planner" ? "aiPlanner" : to.slice(1)}`;
+
+  const sorted = [...categories].sort((a, b) =>
+    t(catKey(a.to)).localeCompare(t(catKey(b.to)))
+  );
 
   return (
     <section className="py-20 px-4 border-t border-border">
@@ -38,13 +43,13 @@ const CategoryShowcase = () => {
         </p>
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-          {categories.map((cat, i) => (
+          {sorted.map((cat, i) => (
             <motion.div
               key={cat.to}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.04 }}
+              transition={{ delay: Math.min(i, 12) * 0.04 }}
             >
               <Link
                 to={cat.to}

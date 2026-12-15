@@ -42,6 +42,8 @@ export const flightProviders: Provider[] = [
   { id: "opodo", name: "Opodo", color: "#0B3B8C", domain: "opodo.es", build: (c) => `https://www.opodo.es/vuelos/?destino=${enc(c.destination)}` },
   { id: "edreams", name: "eDreams", color: "#E60A76", domain: "edreams.es", build: (c) => `https://www.edreams.es/vuelos/${enc(c.destination)}/` },
   { id: "volagratis", name: "Volagratis", color: "#F6821F", domain: "volagratis.com", build: (c) => `https://www.volagratis.com/vuelos/${enc(c.destination)}/` },
+  { id: "lastminute-flights", name: "lastminute.com", color: "#E60A76", domain: "lastminute.es", build: (c) => `https://www.lastminute.es/vuelos/${enc(c.destination)}/` },
+  { id: "idealo-flights", name: "idealo vuelos", color: "#7C3AED", domain: "idealo.es", build: (c) => `https://www.idealo.es/vuelos/?q=${enc(c.destination)}` },
   { id: "travelpirata", name: "Aviasales", color: "#059669", domain: "aviasales.com", build: (c) => `https://www.aviasales.com/?destination=${enc(c.destination)}` },
 ];
 
@@ -68,6 +70,8 @@ export const stayProviders: Provider[] = [
   { id: "hotellook", name: "Aviasales Hoteles", color: "#F97316", domain: "aviasales.com", build: (c) => `https://www.aviasales.com/hotels?destination=${enc(c.destination)}` },
   { id: "hotelscombined", name: "HotelsCombined", color: "#0EA5E9", domain: "hotelscombined.com", build: (c) => `https://www.hotelscombined.com/es/hotels/${enc(c.destination)}` },
   { id: "agoda", name: "Agoda", color: "#FF4742", domain: "agoda.com", build: (c) => `https://www.agoda.com/es/es/search?city=${enc(c.destination)}` },
+  { id: "lastminute-hotels", name: "lastminute Hoteles", color: "#E60A76", domain: "lastminute.es", build: (c) => `https://www.lastminute.es/hoteles/${enc(c.destination)}/` },
+  { id: "travelta-hotels", name: "Travelta Hoteles", color: "#2563EB", domain: "travelta.es", build: (c) => `https://www.travelta.es/hoteles?q=${enc(c.destination)}` },
 ];
 
 export const activityProviders: Provider[] = [

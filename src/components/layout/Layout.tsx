@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
+import CommunityChat from "@/components/community/CommunityChat";
 
 const Layout = ({ children }: { children: ReactNode }) => {
   return (
@@ -8,6 +9,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
       <Navbar />
       <main className="flex-1 pt-16">{children}</main>
       <Footer />
+      <CommunityChat />
     </div>
   );
 };

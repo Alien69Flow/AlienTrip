@@ -5,6 +5,7 @@ import UnifiedSearch from "@/components/search/UnifiedSearch";
 import TrustBadges from "@/components/hero/TrustBadges";
 import TrendingDestinations from "@/components/sections/TrendingDestinations";
 import CategoryShowcase from "@/components/sections/CategoryShowcase";
+import Testimonials from "@/components/sections/Testimonials";
 import PartnerMarquee from "@/components/sections/PartnerMarquee";
 import HowItWorks from "@/components/sections/HowItWorks";
 import { useI18n } from "@/lib/i18n";
@@ -101,6 +102,7 @@ const Index = () => {
       <HowItWorks />
       <TrendingDestinations />
       <CategoryShowcase />
+      <Testimonials />
       <FeaturedDestination />
 
       {/* Final CTA */}

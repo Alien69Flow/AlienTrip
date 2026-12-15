@@ -56,7 +56,7 @@ const Navbar = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2.5 shrink-0 group">
             <span className="w-9 h-9 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center text-base group-hover:scale-105 transition-transform">
-              👽
+              🛸
             </span>
             <span className="text-xl font-editorial font-medium tracking-tight text-foreground group-hover:text-primary transition-colors">
               A Trip

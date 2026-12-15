@@ -61,6 +61,33 @@ const destinations = [
     tag: "🎨 Cultura",
     flag: "🇪🇸",
   },
+  {
+    id: "santorini",
+    name: "Santorini, Grecia",
+    image: "https://images.pexels.com/photos/37844509/pexels-photo-37844509.jpeg?auto=compress&cs=tinysrgb&w=940",
+    rating: 4.9,
+    price: "Desde 549€",
+    tag: "🌅 Escapada",
+    flag: "🇬🇷",
+  },
+  {
+    id: "newyork",
+    name: "Nueva York, EE. UU.",
+    image: "https://images.pexels.com/photos/8569166/pexels-photo-8569166.jpeg?auto=compress&cs=tinysrgb&w=940",
+    rating: 4.8,
+    price: "Desde 1.349€",
+    tag: "🏙️ City break",
+    flag: "🇺🇸",
+  },
+  {
+    id: "bangkok",
+    name: "Bangkok, Tailandia",
+    image: "https://images.pexels.com/photos/30540817/pexels-photo-30540817.jpeg?auto=compress&cs=tinysrgb&w=940",
+    rating: 4.6,
+    price: "Desde 749€",
+    tag: "🍜 Street food",
+    flag: "🇹🇭",
+  },
 ];
 
 const TrendingDestinations = () => {

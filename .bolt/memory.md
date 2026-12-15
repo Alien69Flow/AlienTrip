@@ -2,40 +2,45 @@
 
 ## Product intent & audience
 
-- App de planificación y reserva de viajes **"A Trip"** (antes AlienTrip): búsqueda de destinos, itinerarios, presupuestos, favoritos y reservas.
-- Comparadores de partners: 80+ tras el último lote (vuelos, hoteles, trenes, actividades, coliving, eSIM, y ahora también **cruceros, camping y consignas de equipajes**), con logos oficiales verificados por dominio.
-- Asistente conversacional "AiTor" (respuestas preparadas, sin LLM externo por ahora); en la DAO se presenta como IA polivalente (análisis, automatización, investigación).
-- Multiidioma (6 idiomas), SEO y comparadores deben mantenerse intactos.
-- Marca vinculada a AlienFlowSpace DAO (ecosistema Web 3/4/5: BioFi, DeFi, DePIN, DeSci, ReFi, RWA).
+- App de planificación y reserva de viajes **"A Trip"**: búsqueda de destinos, itinerarios, presupuestos, favoritos y reservas.
+- Comparadores de partners: 80+ (vuelos, hoteles, trenes, actividades, coliving, eSIM, cruceros, camping, consignas de equipajes, etc.), logos oficiales verificados por dominio. Portada con insignia "70+ providers" y marquee de partners.
+- Asistente "AiTor" con módulos reales: Agents, Alien, Cosmos, Globe, Games, Markets, Predictions, System (sin LLM externo por ahora).
+- Multiidioma (6 idiomas) con **inglés como idioma oficial/base**; traducciones deben revisarse. SEO intacto.
+- Marca vinculada a AlienFlowSpace DAO (Web 3/4/5: BioFi, DeFi, DePIN, DeSci, ReFi, RWA).
+- Página `/events` dedicada: cursos, talleres y retos de Academy, Clubs y CoNetWorKing (fecha, hora, modo online/presencial).
+- Chat comunitario en tiempo real (widget flotante global, tabla Supabase con RLS, nombre de usuario elegible).
 
 ## Brand personality & voice
 
-- Tono cercano y directo en español; comunicación orientada a acción. Nunca exagerar cifras ni promesas falsas ("out of tokens" rechazado).
+- Tono cercano y directo; orientado a acción; sin exagerar cifras ni promesas falsas.
 - Dirección "Cosmic Luxury": lujo de viaje, elegante, cinematográfica, editorial.
-- AlienFlowSpace debe describirse como **organización autónoma y descentralizada**; evitar "propiedad comunitaria".
+- Icono de marca: **ovni 🛸** (ya sin cara de alien) en nav y footer.
+- AlienFlowSpace = **organización autónoma y descentralizada** (nunca "propiedad comunitaria").
+- Descripciones del ecosistema basadas en las apps/páginas reales de la DAO: ACE incluye arte/creatividad, competiciones esports y GameFi con premios reales, y merch; ADEX incluye ingresos, rendimientos, predicciones, mercados, activos y swap sin custodia.
 
 ## Visual design & UX direction
 
-- Paleta: verde neón = acción; dorado champán = acento de lujo (titulares, bordes hover, etiquetas); fondo azul noche con textura de estrellas. Modo claro/oscuro estilo papel cálido, respeta preferencia del dispositivo.
-- Tipografías: Fraunces (titulares serif), Space Grotesk (UI), mono (etiquetas, cifras, precios).
-- Portada: fondo cinematográfico con 4 fotos reales a pantalla completa en cross-fade + zoom lento (14 s), capa de contraste para legibilidad, `prefers-reduced-motion` respetado. Lección: asegurar capa de contraste/z-index sobre fondos animados.
-- Insignia de portada con número de providers ordenado alfabéticamente en los 6 idiomas; debajo marquee de partners con **logos oficiales reales** (favicons de DuckDuckGo; Google bloqueado por redirects; inicial de color como respaldo). Verificar dominio exacto de cada logo: reemplazar los que fallan por equivalentes verificados.
-- **Pie de página rediseñado**: columna "Ecosistema DAO" (proyectos + Documentación GitBook + Contacto) y columna "Comunidad" (páginas oficiales, foros DoraHacks/HackMD, boletín/newsletter con caja de email). Redes con iconos de marca reales: X, Telegram, LinkedIn personal (linkedin.com/in/alienflow), LinkedIn de empresa (linkedin.com/company/alienflowspace), YouTube, Instagram, GitHub, Farcaster, Reddit, TikTok, Threads, Facebook. GitBook y LinkedIn existen — nunca marcarlos "Soon". Columnas ordenadas alfabéticamente.
-- Página `/ecosystem`: tarjetas por subdominio basadas en las webs reales de la DAO — ACE = juegos y minijuegos con recompensas; ADEX = generación de ingresos, rendimientos, predicciones, activos y mercados; AlienFlow = organización autónoma y descentralizada con gobernanza de miembros. Incluye sección "Aprende, conecta, participa" con tarjetas detalladas de **Academy** (cursos blockchain/DeFi, talleres de IA, sostenibilidad, recursos descargables), **Clubs** (grupos temáticos, eventos, retos, proyectos colaborativos) y **CoNetWorKing** (presentación de proyectos, colaboración, oportunidades con partners), cada una enlazada a su página real.
-- Menú editorial: logo con caja de icono y nombre en serif, enlaces en mayúsculas monoespaciadas con subrayado dorado animado en sección activa, barra compacta al scroll (64→56 px), translúcida sobre el fondo cinematográfico, desplegables con borde dorado sutil.
-- Patrones preferidos: fondos cósmicos animados con imágenes reales; orden alfabético en menús y listas según idioma.
+- Paleta: verde neón (acción), dorado champán (acentos de lujo), fondo azul noche con estrellas; modo claro/oscuro estilo papel cálido según preferencia del dispositivo.
+- Tipografías: Fraunces (titulares), Space Grotesk (UI), mono (etiquetas, precios, cifras).
+- Portada cinematográfica: 4 fotos reales fullscreen en cross-fade + zoom lento (14 s), capa de contraste, `prefers-reduced-motion` respetado.
+- "Everything you need": todas las categorías (13, incluye Trip Planner y AI Planner) **ordenadas alfabéticamente por idioma activo**; patrón de orden alfabético también en menús, partners y listas.
+- Footer: columna "Ecosistema DAO" y "Comunidad"; redes con iconos de marca reales (X, Telegram, ambos LinkedIn, YouTube, Instagram, GitHub, Farcaster, Reddit, TikTok, Threads, Facebook); GitBook y LinkedIn nunca "Soon"; sin duplicación entre columnas.
+- Sección de confianza del footer: 5 sellos (pago cifrado, sin comisiones ocultas, soporte 24/7, 80+ proveedores, precio final); identificada como mejorable — seguir puliéndola.
+- Testimonios en portada (6 opiniones: comparadores, Academy, ADEX; estrellas y banderas).
+- Estética de referencia: más "jugo" al diseño tipo Kern Studio; fondos inspirados en infinite canvas gallery y space tourism; destinos trending con fotos reales (Pexels) y precios "desde" (Santorini, NY, Bangkok + 6 anteriores).
 
 ## Decisions, constraints & rationale
 
-- Backend Supabase (tablas: viajes, reservas, favoritos, búsquedas, chat_Aitor; RLS activado). Panel de usuario: pestañas Reservas (actuales/próximas vs. historial) y Perfil (nombre, foto, email, preferencias de viaje persistidas).
-- Mantener toda la funcionalidad existente durante el rediseño; build sin errores tras cada cambio; cambios en lotes escalonados.
-- Descripciones del ecosistema siempre basadas en las páginas reales de la DAO, no en suposiciones.
+- Backend Supabase (viajes, reservas, favoritos, búsquedas, chat_Aitor, tabla de chat comunitario; RLS activado). Panel de usuario: Reservas y Perfil con preferencias persistidas.
+- Mantener funcionalidad existente en cada rediseño; build sin errores; cambios en lotes escalonados.
 - Verde neón conservado por preferencia del usuario; dorado/verde sobre fondo oscuro validado.
-- Evitar duplicación de contenido entre columnas del pie: fusionar "La DAO" y "Ecosistema" en una estructura limpia.
+- Añadir siempre campos de traducción i18n en los 6 idiomas para secciones nuevas.
+- Logos: favicons de DuckDuckGo; verificar dominio exacto y reemplazar los que fallan.
 
 ## Open questions & assumptions
 
-- ¿Conectar un LLM real para AiTor? Pendiente de confirmación.
-- Confirmar con el usuario si algún logo de partner sigue sin cargar tras las sustituciones.
-- ¿Añadir más comparadores/categorías adicionales? Sugerido y en curso; validar el set actual.
-- Asumido: español como idioma principal; búsquedas registradas para analytics/recomendaciones.
+- ¿Conectar LLM real a AiTor? Pendiente.
+- Verificar que todos los logos de partners cargan tras sustituciones.
+- Pendiente: enlazar `/events` desde menú/footer; persistir suscripciones al boletín en BD (ahora vía email).
+- Validar el set actual de categorías/comparadores; probable añadir más.
+- Asumido: inglés como base y español como idioma principal del usuario; búsquedas registradas para analytics/recomendaciones.

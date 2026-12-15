@@ -7,27 +7,27 @@ import { ECOSYSTEM } from "@/lib/ecosystem";
 const projects = [
   {
     name: "ACE",
-    tagline: "A Cash Energy · Juegos y minijuegos",
+    tagline: "A Cash Energy · Juegos, arte y GameFi",
     url: "https://ace.alienflow.space",
     icon: Sparkles,
-    desc: "La capa de juego y energía del ecosistema: juegos, minijuegos y experiencias interactivas donde te diviertes y ganas recompensas dentro de la comunidad.",
-    features: ["Juegos y minijuegos", "Recompensas jugando", "Experiencias interactivas"],
+    desc: "La capa de juego y energía del ecosistema: juegos y minijuegos, arte y creatividad, competiciones de esports y GameFi con dinero y premios reales, y merchandising oficial de la comunidad.",
+    features: ["Juegos y minijuegos", "Arte y creatividad", "Esports y GameFi con premios reales", "Merch oficial"],
   },
   {
     name: "ADEX",
-    tagline: "Exchange · Ingresos y mercados",
+    tagline: "Exchange · Ingresos, mercados y predicciones",
     url: "https://adex.alienflow.space",
     icon: Coins,
-    desc: "El motor financiero descentralizado: genera ingresos y rendimientos, opera con activos digitales, sigue predicciones de mercado y comercia sin intermediarios.",
+    desc: "El motor financiero descentralizado: genera ingresos y rendimientos, opera con activos digitales, participa en predicciones y mercados, y comercia sin intermediarios con swap sin custodia.",
     features: ["Generación de rendimientos", "Predicciones y mercados", "Activos digitales", "Swap sin custodia"],
   },
   {
     name: "AiTor",
-    tagline: "Inteligencia artificial polivalente",
+    tagline: "IA polivalente · Agents, Games, Markets y más",
     url: "https://aitor.alienflow.space",
     icon: Bot,
-    desc: "Mucho más que un asistente de viajes: análisis, automatización, investigación, escritura y resolución de dudas en tiempo real. El mismo cerebro que te aconseja aquí en A Trip, disponible como app independiente 24/7.",
-    features: ["Asistente de viajes", "Análisis e investigación", "Automatización", "Siempre activo"],
+    desc: "Mucho más que un asistente de viajes: dentro de la app encontrarás módulos para todo — Agents, Alien, Cosmos, Globe, Games, Markets, Predictions y System. Análisis, automatización, investigación y juegos con el mismo cerebro que te aconseja aquí en A Trip, 24/7.",
+    features: ["Agents y automatización", "Games y Cosmos", "Markets y Predictions", "System y Globe"],
   },
   {
     name: "AlienFlow",
@@ -41,8 +41,8 @@ const projects = [
 
 const ecosystemFacts = [
   { icon: Globe, value: "5", label: "proyectos conectados" },
-  { icon: ShieldCheck, value: "6", label: "ejes: BioFi · DeFi · DePIN · DeSci · ReFi · RWA" },
-  { icon: Zap, value: "24/7", label: "servicios siempre activos" },
+  { icon: ShieldCheck, value: "6", label: "ejes BioFi · DeFi · DePIN · DeSci · ReFi · RWA" },
+  { icon: Zap, value: "24/7", label: "gobernanza y servicios siempre activos" },
 ];
 
 const daoPrograms = [
