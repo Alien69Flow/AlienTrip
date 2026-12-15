@@ -43,7 +43,7 @@ const Insurance = () => (
             <div className="flex items-center justify-between">
               <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-medium">{ins.highlight}</span>
               <div className="flex items-center gap-1 text-xs text-muted-foreground">
-                <Star size={12} className="text-yellow-400 fill-yellow-400" /> {ins.rating}
+                <Star size={12} className="text-gold fill-gold" /> {ins.rating}
               </div>
             </div>
             <div>

@@ -50,7 +50,7 @@ const Restaurants = () => (
             <p className="text-sm text-muted-foreground">{r.cuisine}</p>
             <div className="flex items-center justify-between mt-auto pt-2">
               <div className="flex items-center gap-1 text-sm text-muted-foreground">
-                <Star size={14} className="text-yellow-400 fill-yellow-400" />
+                <Star size={14} className="text-gold fill-gold" />
                 <span className="text-foreground font-medium">{r.rating}</span>
                 <span>({r.reviews.toLocaleString()})</span>
               </div>

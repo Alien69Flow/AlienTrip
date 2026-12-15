@@ -162,7 +162,7 @@ const AitorBubble = () => {
                       m.role === "user"
                         ? "ml-auto bg-primary text-primary-foreground rounded-br-sm"
                         : "mr-auto bg-secondary/70 text-foreground rounded-bl-sm font-editorial"
-                    }`}*
+                    }`}
                   >
                     {m.content ||
                       (loading && i === messages.length - 1 ? "…" : m.content)}

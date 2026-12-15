@@ -93,7 +93,7 @@ const Stays = () => {
         </div>
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-1">
-            <Star size={14} className="text-yellow-400 fill-yellow-400" />
+            <Star size={14} className="text-gold fill-gold" />
             <span className="text-sm font-medium text-foreground">{s.rating}</span>
           </div>
           <span className="text-primary font-display font-bold">{s.price}€<span className="text-xs text-muted-foreground font-normal">/noche</span></span>

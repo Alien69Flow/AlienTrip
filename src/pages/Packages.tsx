@@ -47,7 +47,7 @@ const Packages = () => (
               <div className="flex items-center justify-between">
                 <h3 className="font-display font-semibold text-foreground text-lg">{pkg.title}</h3>
                 <div className="flex items-center gap-1 text-xs text-muted-foreground">
-                  <Star size={12} className="text-yellow-400 fill-yellow-400" /> {pkg.rating}
+                  <Star size={12} className="text-gold fill-gold" /> {pkg.rating}
                 </div>
               </div>
               <div className="flex items-center gap-2 text-sm text-muted-foreground">

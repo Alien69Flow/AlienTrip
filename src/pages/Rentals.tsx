@@ -57,7 +57,7 @@ const Rentals = () => (
               <div className="flex items-center gap-3 text-xs text-muted-foreground mb-3">
                 <span className="flex items-center gap-1"><Fuel size={12} /> {r.fuel}</span>
                 <span className="flex items-center gap-1"><Users size={12} /> {r.seats}</span>
-                <span className="flex items-center gap-1"><Star size={12} className="text-yellow-400 fill-yellow-400" /> {r.rating}</span>
+                <span className="flex items-center gap-1"><Star size={12} className="text-gold fill-gold" /> {r.rating}</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-primary font-display font-bold text-lg">{r.price}€<span className="text-xs text-muted-foreground font-normal">/día</span></span>

@@ -57,7 +57,7 @@ const Coliving = () => (
                     <MapPin size={13} /> {c.location}
                   </div>
                   <div className="flex items-center gap-1 mt-2">
-                    <Star size={13} className="text-yellow-400 fill-yellow-400" />
+                    <Star size={13} className="text-gold fill-gold" />
                     <span className="text-sm font-medium text-foreground">{c.rating}</span>
                   </div>
                   <div className="flex flex-wrap gap-1.5 mt-3">

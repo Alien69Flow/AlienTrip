@@ -48,7 +48,7 @@ const Esim = () => (
                 <div>
                   <p className="font-semibold text-foreground">{e.provider}</p>
                   <div className="flex items-center gap-1 text-xs text-muted-foreground">
-                    <Star size={12} className="text-yellow-400 fill-yellow-400" /> {e.rating}
+                    <Star size={12} className="text-gold fill-gold" /> {e.rating}
                   </div>
                 </div>
               </div>

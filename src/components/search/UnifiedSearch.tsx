@@ -80,7 +80,7 @@ const UnifiedSearch = () => {
 
   return (
     <div className="w-full max-w-4xl mx-auto">
-      <div className="rounded-2xl bg-card/80 backdrop-blur-xl border border-border p-1.5 shadow-2xl shadow-primary/5">
+      <div className="rounded-2xl glass border-gold/20 p-1.5 shadow-2xl shadow-gold/10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-1.5">
           {/* Category selector */}
           <div className="md:col-span-3 relative" ref={catRef}>

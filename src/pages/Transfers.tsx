@@ -47,7 +47,7 @@ const Transfers = () => (
               <div>
                 <p className="font-semibold text-foreground">{t.provider}</p>
                 <div className="flex items-center gap-1 text-xs text-muted-foreground">
-                  <Star size={12} className="text-yellow-400 fill-yellow-400" /> {t.rating}
+                  <Star size={12} className="text-gold fill-gold" /> {t.rating}
                   <span className="px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-300 ml-1">{t.type}</span>
                 </div>
               </div>

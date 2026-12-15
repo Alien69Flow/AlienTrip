@@ -4,35 +4,34 @@
 
 - App de planificación y reserva de viajes "AlienTrip".
 - Usuario final busca destinos, consulta itinerarios y presupuestos, marca favoritos y realiza reservas.
-- Asistente conversacional "Aitor" para recomendaciones de destinos, itinerarios y presupuestos (respuestas preparadas, sin LLM externo por ahora).
-- Soporte multiidioma (6 idiomas) y funcionalidad de comparadores/SEO que debe mantenerse intacta.
+- Asistente conversacional "Aitor" para recomendaciones (respuestas preparadas, sin LLM externo por ahora).
+- Soporte multiidioma (6 idiomas) y comparadores/SEO que deben mantenerse intactos.
 
 ## Brand personality & voice
 
-- Tono cercano y directo en español; comunicación orientada a acción (bullets, pasos concretos).
+- Tono cercano y directo en español; comunicación orientada a acción.
 - Marca asociada al asistente "Aitor".
-- Nueva dirección aspiracional: lujo de viaje / "Cosmic Luxury" (elegante, cinematográfica, editorial).
+- Dirección "Cosmic Luxury": lujo de viaje, elegante, cinematográfica, editorial.
 
 ## Visual design & UX direction
 
-- Rediseño en curso fusionando 4 plantillas: KERN Studio (tipografía brutalista, scroll suave con inercia, acento naranja quemado #ff4d00), Infinite Canvas/Void (estética tech, mono para etiquetas), Astralis Space Tourism (fondo azul noche profundo, dorado champán, héroe cinematográfico) y Maison Voyage (serif editorial Fraunces/Cormorant, modo oscuro/claro).
-- Paleta propuesta: sustituir verde neón por dorado champán como color principal; naranja quemado reservado para CTAs y precios; texto blanco cálido.
-- Tipografías por roles: serif elegante para titulares, Space Grotesk para UI, mono para etiquetas/precios/códigos.
-- Fondo con textura de estrellas sutil; animaciones de revelado (líneas, blur→foco); micro-interacciones en tarjetas (elevación, zoom de imagen, borde dorado).
-- Portada: héroe a pantalla completa con palabra destacada en dorado, buscador flotante en tarjeta de cristal, secciones editoriales numeradas (01, 02…), cierre con destino destacado a sangre completa.
-- Nav minimalista + panel editorial desplegable con imágenes de categorías; pie con logotipo tipográfico grande.
-- Cabecera estándar en páginas interiores (etiqueta mono + titular serif + subtítulo); Aitor y paneles con el nuevo estilo.
-- Verificar compilación, escritorio/móvil, cambio de idioma y reservas tras el rediseño.
+- Rediseño "Cosmic Luxury" implementado y compilando, fusionando KERN Studio, Infinite Canvas/Void, Astralis y Maison Voyage.
+- Paleta final confirmada: verde neón = color de acción (botones, precios, indicadores); dorado champán = acento de lujo (titulares destacados, estrellas, etiquetas, detalles); naranja quemado descartado; fondo azul noche profundo tipo Astralis con textura de estrellas sutil.
+- Modo claro y oscuro con interruptor sol/luna en la barra superior; modo claro estilo papel cálido elegante; recuerda preferencia y respeta la del dispositivo.
+- Tipografías por rol: Fraunces (serif editorial, titulares), Space Grotesk (UI), mono (etiquetas, cifras, precios).
+- Portada: héroe cinematográfico a pantalla completa con titular serif gigante (línea destacada en dorado), pasos numerados 01–04, estadísticas en serif dorado, cierre con destino destacado a sangre completa (Bali).
+- Pie con logotipo tipográfico gigante y columnas con etiquetas mono doradas; nav con selector de idioma y modo claro/oscuro.
+- 11 páginas interiores con cabecera unificada (etiqueta mono dorada + titular serif + subtítulo) y tarjetas con elevación y borde dorado al hover.
+- Aitor: panel y burbuja con borde dorado, nombre en serif, mensajes en tipografía editorial.
 
 ## Decisions, constraints & rationale
 
 - Backend: Supabase (cliente central). Tablas: viajes, reservas, favoritos, búsquedas, chat_Aitor. RLS activado.
-- Mantener toda la funcionalidad existente (comparadores, 6 idiomas, SEO, Aitor, estado persistente de favoritos/reservas/viajes) durante el rediseño.
-- Build debe compilar sin errores tras cada cambio; cambios aplicados en lotes.
-- Dorado elegido como identidad para transmitir lujo de viaje; naranja solo como "señal de oferta" (pendiente confirmación).
+- Mantener toda la funcionalidad existente (comparadores de 65 proveedores, 6 idiomas, SEO, Aitor, estado persistente de favoritos/reservas/viajes) durante el rediseño.
+- Build debe compilar sin errores tras cada cambio; cambios en lotes escalonados.
+- Verde neón se conserva por preferencia del usuario; dorado como acento de lujo; combinación dorado/verde sobre fondo oscuro validada.
 
 ## Open questions & assumptions
 
-- Pendiente confirmar por el usuario: (1) cambio de verde neón a dorado champán, (2) mantener solo modo oscuro o añadir modo claro, (3) usar naranja quemado para ofertas o todo en dorado.
 - ¿Conectar un LLM real para Aitor? Próximo paso sugerido, pendiente de confirmación.
-- Asumido: español como idioma principal del producto; búsquedas registradas se usarán para analytics/recomendaciones.
+- Asumido: español como idioma principal; búsquedas registradas se usarán para analytics/recomendaciones.
