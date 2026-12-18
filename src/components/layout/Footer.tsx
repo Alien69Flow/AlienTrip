@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useI18n } from "@/lib/i18n";
 import {
   Bot, Bus, Car, Compass, Home, Hotel,
   Package, Plane, Shield, Smartphone,
@@ -97,14 +98,16 @@ const socialLinks: { name: string; href: string; svg: React.ReactNode }[] = [
 ];
 
 const trustBadges = [
-  { icon: Lock, text: "Pago 100% seguro y cifrado" },
-  { icon: CreditCard, text: "Sin comisiones ocultas" },
-  { icon: Headphones, text: "Soporte 24/7" },
-  { icon: Globe, text: "80+ proveedores globales" },
-  { icon: BookOpen, text: "Precio final, sin sorpresas" },
+  { icon: Lock, key: "trust.secure" },
+  { icon: CreditCard, key: "trust.nofees" },
+  { icon: Headphones, key: "trust.support" },
+  { icon: Globe, key: "trust.providers" },
+  { icon: BookOpen, key: "trust.finalprice" },
 ];
 
 const Footer = () => {
+  const { t } = useI18n();
+
   return (
     <footer className="border-t border-border/50 bg-card/30 backdrop-blur-sm overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16">
@@ -118,7 +121,7 @@ const Footer = () => {
               <div className="w-8 h-8 shrink-0 rounded-full bg-primary/15 flex items-center justify-center">
                 <badge.icon size={14} className="text-primary" />
               </div>
-              <span className="text-xs font-medium text-foreground leading-snug">{badge.text}</span>
+              <span className="text-xs font-medium text-foreground leading-snug">{t(badge.key)}</span>
             </div>
           ))}
         </div>

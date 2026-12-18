@@ -129,7 +129,7 @@ const InterplanetarySelector = () => {
               {t(selected.nameKey)}
             </h3>
             <p className="font-mono-tech text-[11px] uppercase tracking-[0.25em] text-gold mb-4">
-              {t("planets twin")} · {selected.earthName}
+              {t("planets.twin")} · {selected.earthName}
             </p>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl mx-auto mb-6">
               {t(selected.descKey)}

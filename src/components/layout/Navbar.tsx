@@ -3,12 +3,13 @@ import { Link, useLocation } from "react-router-dom";
 import {
   Bot, Bus, Car, Compass, Home, Hotel,
   Menu, Package, Plane, Route, Shield, Smartphone,
-  TrainFront, UtensilsCrossed, X, ChevronDown, User, Globe, Sun, Moon, CalendarDays,
+  TrainFront, UtensilsCrossed, X, ChevronDown, User, Globe, Sun, Moon, CalendarDays, Volume2, VolumeX,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import { useI18n, LANGS } from "@/lib/i18n";
 import { useTheme } from "@/contexts/ThemeContext";
+import { playSound, isSoundMuted, setSoundMuted } from "@/lib/sounds";
 
 const Navbar = () => {
   const location = useLocation();
@@ -18,6 +19,31 @@ const Navbar = () => {
   const [moreOpen, setMoreOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [muted, setMuted] = useState(isSoundMuted());
+
+  const toggleMute = () => {
+    const next = !muted;
+    setMuted(next);
+    setSoundMuted(next);
+    if (!next) playSound("chime");
+  };
+  const toggleMore = () => {
+    playSound(moreOpen ? "close" : "open");
+    setMoreOpen(!moreOpen);
+  };
+  const toggleLang = () => {
+    playSound(langOpen ? "close" : "open");
+    setLangOpen(!langOpen);
+  };
+  const toggleMobile = () => {
+    playSound(mobileOpen ? "close" : "open");
+    setMobileOpen(!mobileOpen);
+  };
+  const pickLang = (code: typeof lang) => {
+    playSound("chime");
+    setLang(code);
+    setLangOpen(false);
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -76,6 +102,7 @@ const Navbar = () => {
                 <Link
                   key={link.to}
                   to={link.to}
+                  onClick={() => playSound("click")}
                   className="relative px-3 py-1.5 text-[12px] uppercase tracking-[0.12em] font-mono-tech transition-all duration-200"
                 >
                   <span className={active ? "text-primary" : "text-muted-foreground hover:text-foreground"}>
@@ -94,8 +121,7 @@ const Navbar = () => {
 
             {/* More dropdown */}
             <div className="relative">
-              <button
-                onClick={() => setMoreOpen(!moreOpen)}
+              <button onClick={toggleMore}
                 className={`flex items-center gap-1 px-3 py-1.5 text-[12px] uppercase tracking-[0.12em] font-mono-tech transition-all duration-200 rounded-full ${
                   moreLinks.some(l => location.pathname === l.to)
                     ? "text-primary bg-primary/10"
@@ -121,7 +147,7 @@ const Navbar = () => {
                           <Link
                             key={link.to}
                             to={link.to}
-                            onClick={() => setMoreOpen(false)}
+                            onClick={() => { playSound("click"); setMoreOpen(false); }}
                             className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-medium transition-all duration-150 ${
                               active
                                 ? "bg-primary/10 text-primary"
@@ -145,7 +171,7 @@ const Navbar = () => {
             {/* Language switcher */}
             <div className="relative">
               <button
-                onClick={() => setLangOpen(!langOpen)}
+                onClick={toggleLang}
                 className="flex items-center gap-1.5 px-2.5 h-8 rounded-full text-[12px] font-medium text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors"
               >
                 <Globe size={14} />
@@ -166,7 +192,7 @@ const Navbar = () => {
                       {LANGS.map((l) => (
                         <button
                           key={l.code}
-                          onClick={() => { setLang(l.code); setLangOpen(false); }}
+                          onClick={() => pickLang(l.code)}
                           className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-[13px] font-medium transition-colors ${
                             lang === l.code ? "bg-primary/10 text-primary" : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
                           }`}
@@ -180,6 +206,13 @@ const Navbar = () => {
                 )}
               </AnimatePresence>
             </div>
+            <button
+              onClick={toggleMute}
+              aria-label={muted ? "Enable sounds" : "Mute sounds"}
+              className="p-2 text-muted-foreground hover:text-gold hover:bg-secondary/50 rounded-full transition-colors"
+            >
+              {muted ? <VolumeX size={17} /> : <Volume2 size={17} />}
+            </button>
             <button
               onClick={toggleTheme}
               aria-label="Toggle theme"
@@ -201,7 +234,7 @@ const Navbar = () => {
           {/* Mobile menu button */}
           <button
             className="lg:hidden text-foreground p-2 rounded-xl hover:bg-secondary/50 transition-colors"
-            onClick={() => setMobileOpen(!mobileOpen)}
+            onClick={toggleMobile}
           >
             {mobileOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -225,7 +258,7 @@ const Navbar = () => {
                   <Link
                     key={link.to}
                     to={link.to}
-                    onClick={() => setMobileOpen(false)}
+                    onClick={() => { playSound("click"); setMobileOpen(false); }}
                     className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
                       active
                         ? "bg-primary/10 text-primary"
@@ -242,7 +275,7 @@ const Navbar = () => {
                   {LANGS.map((l) => (
                     <button
                       key={l.code}
-                      onClick={() => setLang(l.code)}
+                      onClick={() => { playSound("chime"); setLang(l.code); }}
                       className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-colors ${
                         lang === l.code ? "bg-primary/15 text-primary" : "bg-secondary/50 text-muted-foreground"
                       }`}
@@ -251,7 +284,7 @@ const Navbar = () => {
                     </button>
                   ))}
                 </div>
-                <Link to="/dashboard" onClick={() => setMobileOpen(false)} className="flex items-center justify-center gap-2 w-full py-2 text-sm text-foreground hover:bg-secondary/50 rounded-xl mb-2">
+                <Link to="/dashboard" onClick={() => { playSound("click"); setMobileOpen(false); }} className="flex items-center justify-center gap-2 w-full py-2 text-sm text-foreground hover:bg-secondary/50 rounded-xl mb-2">
                   <User size={18} /> {t("nav.profile")}
                 </Link>
                 <Button variant="ghost" className="w-full justify-center text-sm rounded-xl">{t("nav.signin")}</Button>

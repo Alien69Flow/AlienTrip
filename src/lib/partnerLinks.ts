@@ -45,6 +45,13 @@ export const flightProviders: Provider[] = [
   { id: "lastminute-flights", name: "lastminute.com", color: "#E60A76", domain: "lastminute.es", build: (c) => `https://www.lastminute.es/vuelos/${enc(c.destination)}/` },
   { id: "idealo-flights", name: "idealo vuelos", color: "#7C3AED", domain: "idealo.es", build: (c) => `https://www.idealo.es/vuelos/?q=${enc(c.destination)}` },
   { id: "travelpirata", name: "Aviasales", color: "#059669", domain: "aviasales.com", build: (c) => `https://www.aviasales.com/?destination=${enc(c.destination)}` },
+  { id: "easyjet", name: "easyJet", color: "#FF6600", domain: "easyjet.com", build: () => "https://www.easyjet.com/es/flights" },
+  { id: "wizzair", name: "Wizz Air", color: "#C6007E", domain: "wizzair.com", build: () => "https://www.wizzair.com/es-es" },
+  { id: "volotea", name: "Volotea", color: "#003D74", domain: "volotea.com", build: () => "https://www.volotea.com/es" },
+  { id: "iberia", name: "Iberia", color: "#D71920", domain: "iberia.com", build: () => "https://www.iberia.com/es/" },
+  { id: "airfrance", name: "Air France", color: "#002157", domain: "airfrance.es", build: () => "https://www.airfrance.es/" },
+  { id: "lufthansa", name: "Lufthansa", color: "#05164D", domain: "lufthansa.com", build: () => "https://www.lufthansa.com/es/es" },
+  { id: "turkishairlines", name: "Turkish Airlines", color: "#C90010", domain: "turkishairlines.com", build: () => "https://www.turkishairlines.com/es-es/" },
 ];
 
 export const stayProviders: Provider[] = [
@@ -72,6 +79,9 @@ export const stayProviders: Provider[] = [
   { id: "agoda", name: "Agoda", color: "#FF4742", domain: "agoda.com", build: (c) => `https://www.agoda.com/es/es/search?city=${enc(c.destination)}` },
   { id: "lastminute-hotels", name: "lastminute Hoteles", color: "#E60A76", domain: "lastminute.es", build: (c) => `https://www.lastminute.es/hoteles/${enc(c.destination)}/` },
   { id: "travelta-hotels", name: "Travelta Hoteles", color: "#2563EB", domain: "travelta.es", build: (c) => `https://www.travelta.es/hoteles?q=${enc(c.destination)}` },
+  { id: "marriott", name: "Marriott", color: "#001C33", domain: "marriott.com", build: (c) => `https://www.marriott.com/es-es/search.mi?destination=${enc(c.destination)}` },
+  { id: "hilton", name: "Hilton", color: "#104C8C", domain: "hilton.com", build: (c) => `https://www.hilton.com/es-es/search/${enc(c.destination)}/` },
+  { id: "ihg", name: "IHG Hotels", color: "#5B0F66", domain: "ihg.com", build: (c) => `https://www.ihg.com/hotels/es/es/find-hotels/hotel/list?qDest=${enc(c.destination)}` },
 ];
 
 export const activityProviders: Provider[] = [
@@ -81,6 +91,7 @@ export const activityProviders: Provider[] = [
   { id: "tiqets", name: "Tiqets", color: "#00A3E0", domain: "tiqets.com", build: (c) => `https://www.tiqets.com/es/?q=${enc(c.destination)}` },
   { id: "musement", name: "Musement", color: "#E91E63", domain: "musement.com", build: (c) => `https://www.musement.com/es/s/${enc(c.destination)}/` },
   { id: "tripadvisor", name: "TripAdvisor", color: "#34E0A1", domain: "tripadvisor.com", build: (c) => `https://www.tripadvisor.es/Attractions?q=${enc(c.destination)}` },
+  { id: "klook", name: "Klook", color: "#FF5B00", domain: "klook.com", build: (c) => `https://www.klook.com/es/search/?q=${enc(c.destination)}` },
 ];
 
 export const transportProviders: Provider[] = [
@@ -103,6 +114,7 @@ export const carRentalProviders: Provider[] = [
   { id: "avis", name: "Avis", color: "#D01919", domain: "avis.es", build: () => "https://www.avis.es/" },
   { id: "turo", name: "Turo", color: "#5B4BF5", domain: "turo.com", build: (c) => `https://turo.com/es/search?location=${enc(c.destination)}` },
   { id: "getaround", name: "Getaround", color: "#00B36B", domain: "getaround.com", build: () => "https://es.getaround.com/" },
+  { id: "enterprise", name: "Enterprise", color: "#00A94F", domain: "enterprise.es", build: () => "https://www.enterprise.es/es/" },
 ];
 
 export const esimProviders: Provider[] = [
@@ -112,6 +124,7 @@ export const esimProviders: Provider[] = [
   { id: "saily", name: "Saily", color: "#0EA5E9", domain: "saily.com", build: () => "https://saily.com/es/" },
   { id: "maya", name: "Maya Mobile", color: "#F43F5E", domain: "mayamobile.co", build: () => "https://www.mayamobile.co/" },
   { id: "gigsky", name: "GigSky", color: "#3B82F6", domain: "gigsky.com", build: () => "https://www.gigsky.com/" },
+  { id: "simoptions", name: "SimOptions", color: "#0F766E", domain: "simoptions.com", build: () => "https://www.simoptions.com/es/" },
 ];
 
 export const transferProviders: Provider[] = [
@@ -121,6 +134,7 @@ export const transferProviders: Provider[] = [
   { id: "blacklane", name: "Blacklane", color: "#1F2937", domain: "blacklane.com", build: () => "https://www.blacklane.com/es" },
   { id: "suntransfers", name: "Suntransfers", color: "#F97316", domain: "suntransfers.com", build: () => "https://www.suntransfers.com/" },
   { id: "shuttledirect", name: "Shuttle Direct", color: "#64748B", domain: "shuttledirect.com", build: () => "https://www.shuttledirect.com/es/" },
+  { id: "holidaytaxis", name: "HolidayTaxis", color: "#0EA5E9", domain: "holidaytaxis.com", build: () => "https://www.holidaytaxis.com/es/" },
 ];
 
 export const restaurantProviders: Provider[] = [
