@@ -1,6 +1,7 @@
 import { Map, List, LayoutGrid } from "lucide-react";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { playSound } from "@/lib/sounds";
 
 export type ViewMode = "list" | "map" | "split";
 
@@ -19,7 +20,7 @@ export const FilterBar = ({ viewMode, onViewChange, resultCount, onSortChange }:
       </div>
 
       <div className="flex items-center gap-4 w-full sm:w-auto">
-        <Select onValueChange={onSortChange} defaultValue="recommended">
+        <Select onValueChange={(v) => { playSound("blip"); onSortChange(v); }} defaultValue="recommended">
           <SelectTrigger className="w-[180px] bg-background/50 border-none h-9">
             <SelectValue placeholder="Ordenar por" />
           </SelectTrigger>
@@ -31,7 +32,7 @@ export const FilterBar = ({ viewMode, onViewChange, resultCount, onSortChange }:
           </SelectContent>
         </Select>
 
-        <ToggleGroup type="single" value={viewMode} onValueChange={(v) => v && onViewChange(v as ViewMode)} className="bg-background/50 rounded-lg p-1">
+        <ToggleGroup type="single" value={viewMode} onValueChange={(v) => { if (v) { playSound(v === "map" ? "sparkle" : "click"); onViewChange(v as ViewMode); } }} className="bg-background/50 rounded-lg p-1">
           <ToggleGroupItem value="list" aria-label="Vista lista" className="data-[state=on]:bg-primary data-[state=on]:text-primary-foreground">
             <List size={18} />
           </ToggleGroupItem>

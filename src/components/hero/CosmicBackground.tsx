@@ -2,6 +2,8 @@
 // first a realistic Earth with orbiting rings (CSS), then a rotating photo
 // backdrop (Earth, Milky Way, aurora, desert night) cross-fading with a slow
 // Ken Burns zoom. Dark layers keep hero text readable on top.
+import { playSound } from "@/lib/sounds";
+
 const BACKDROPS = [
   "https://images.pexels.com/photos/30596239/pexels-photo-30596239.jpeg?auto=compress&cs=tinysrgb&w=1920",
   "https://images.pexels.com/photos/39470575/pexels-photo-39470575.jpeg?auto=compress&cs=tinysrgb&w=1920",
@@ -61,6 +63,7 @@ const CosmicBackground = () => {
           key={src}
           className="cosmic-slide cosmic-slide--delayed"
           style={{ backgroundImage: `url(${src})`, animationDelay: `${i * 14}s` }}
+          onAnimationIteration={() => playSound("whoosh")}
         />
       ))}
       {/* Legibility + brand tint layers */}

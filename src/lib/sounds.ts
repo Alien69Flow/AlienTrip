@@ -20,7 +20,15 @@ export const setSoundMuted = (muted: boolean): void => {
   }
 };
 
-export type SoundName = "click" | "open" | "close" | "chime";
+export type SoundName =
+  | "click"
+  | "open"
+  | "close"
+  | "chime"
+  | "whoosh"
+  | "sparkle"
+  | "ping"
+  | "blip";
 
 const tone = (
   audio: AudioContext,
@@ -44,6 +52,26 @@ const tone = (
   osc.stop(at + duration + 0.02);
 };
 
+const noiseWhoosh = (audio: AudioContext, at: number, duration = 0.35, volume = 0.012) => {
+  const len = Math.floor(audio.sampleRate * duration);
+  const buffer = audio.createBuffer(1, len, audio.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < len; i++) {
+    data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+  }
+  const src = audio.createBufferSource();
+  src.buffer = buffer;
+  const filter = audio.createBiquadFilter();
+  filter.type = "bandpass";
+  filter.frequency.setValueAtTime(300, at);
+  filter.frequency.exponentialRampToValueAtTime(2400, at + duration);
+  const gain = audio.createGain();
+  gain.gain.setValueAtTime(volume, at);
+  gain.gain.exponentialRampToValueAtTime(0.0001, at + duration);
+  src.connect(filter).connect(gain).connect(audio.destination);
+  src.start(at);
+};
+
 export const playSound = (name: SoundName): void => {
   if (isSoundMuted()) return;
   try {
@@ -63,6 +91,20 @@ export const playSound = (name: SoundName): void => {
       case "chime":
         tone(ctx, now, 880, 880, 0.16, 0.018, "triangle");
         tone(ctx, now + 0.07, 1318, 1318, 0.2, 0.014, "triangle");
+        break;
+      case "whoosh":
+        noiseWhoosh(ctx, now);
+        break;
+      case "sparkle":
+        tone(ctx, now, 1760, 2637, 0.14, 0.012, "sine");
+        tone(ctx, now + 0.05, 2637, 3520, 0.18, 0.009, "sine");
+        break;
+      case "ping":
+        tone(ctx, now, 1046, 1046, 0.18, 0.016, "sine");
+        tone(ctx, now + 0.02, 1568, 1568, 0.14, 0.01, "sine");
+        break;
+      case "blip":
+        tone(ctx, now, 300, 500, 0.05, 0.014, "square");
         break;
     }
   } catch {

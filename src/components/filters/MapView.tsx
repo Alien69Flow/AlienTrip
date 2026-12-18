@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { playSound } from "@/lib/sounds";
 
 interface Location {
   id: string;
@@ -70,7 +71,7 @@ export const MapView = ({ locations, onMarkerClick, className }: MapViewProps) =
         .bindPopup(`<b>${loc.title}</b><br>${loc.price}€`);
 
       if (onMarkerClick) {
-        marker.on('click', () => onMarkerClick(loc.id));
+        marker.on('click', () => { playSound("ping"); onMarkerClick(loc.id); });
       }
 
       bounds.extend([loc.lat, loc.lng]);

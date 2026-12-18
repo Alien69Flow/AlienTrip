@@ -8,6 +8,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { logSearch } from "@/lib/searchLog";
 import { useI18n } from "@/lib/i18n";
+import { playSound } from "@/lib/sounds";
 
 const categories = [
   { id: "all", label: "Todo", icon: Search, path: "/" },
@@ -85,7 +86,7 @@ const UnifiedSearch = () => {
           {/* Category selector */}
           <div className="md:col-span-3 relative" ref={catRef}>
             <button
-              onClick={() => setShowCatDropdown(!showCatDropdown)}
+              onClick={() => { playSound(showCatDropdown ? "close" : "open"); setShowCatDropdown(!showCatDropdown); }}
               className="w-full flex items-center gap-2 px-4 py-3.5 rounded-xl bg-secondary/50 hover:bg-secondary/80 transition-colors text-sm text-foreground"
             >
               <ActiveIcon size={16} className="text-primary shrink-0" />
@@ -97,7 +98,7 @@ const UnifiedSearch = () => {
                 {categories.map((cat) => (
                   <button
                     key={cat.id}
-                    onClick={() => { setCategory(cat.id); setShowCatDropdown(false); }}
+                    onClick={() => { playSound("blip"); setCategory(cat.id); setShowCatDropdown(false); }}
                     className={`w-full flex items-center gap-2.5 px-4 py-2.5 text-sm transition-colors ${
                       category === cat.id ? "bg-primary/10 text-primary" : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
                     }`}
@@ -126,7 +127,7 @@ const UnifiedSearch = () => {
                 {filteredDestinations.map((d) => (
                   <button
                     key={d.name}
-                    onClick={() => { setDestination(d.name); setShowSuggestions(false); }}
+                    onClick={() => { playSound("blip"); setDestination(d.name); setShowSuggestions(false); }}
                     className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors"
                   >
                     <span>{d.flag}</span>
@@ -152,7 +153,7 @@ const UnifiedSearch = () => {
           {/* Search button */}
           <div className="md:col-span-3">
             <Button
-              onClick={handleSearch}
+              onClick={() => { playSound("whoosh"); handleSearch(); }}
               className="w-full h-full min-h-[50px] rounded-xl neon-glow text-sm font-semibold gap-2"
             >
               <Search size={16} />

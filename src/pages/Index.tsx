@@ -14,33 +14,85 @@ import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import CosmicBackground from "@/components/hero/CosmicBackground";
 import { Button } from "@/components/ui/button";
 
+const FEATURED_SLIDES = [
+  {
+    name: "Bali",
+    image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1600&auto=format&fit=crop",
+    desc: "Arrozales infinitos, templos entre la niebla y el mejor coliving del planeta para nómadas.",
+  },
+  {
+    name: "Santorini",
+    image: "https://images.pexels.com/photos/37844509/pexels-photo-37844509.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    desc: "Cúpulas azules sobre el Egeo, calas volcánicas y los atardeceres más fotografiados del mundo.",
+  },
+  {
+    name: "Tokio",
+    image: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=1600&auto=format&fit=crop",
+    desc: "Neones de Shibuya, templos milenarios en Asakusa y la comida más precisa del planeta.",
+  },
+  {
+    name: "Dubai",
+    image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1600&auto=format&fit=crop",
+    desc: "Rascacielos imposibles, desiertos dorados y un lujo que parece de otro planeta.",
+  },
+  {
+    name: "Nueva York",
+    image: "https://images.pexels.com/photos/8569166/pexels-photo-8569166.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    desc: "La skyline que reconoces al instante, parques enormes y cinco mundos en una sola isla.",
+  },
+];
+
 const FeaturedDestination = () => {
   const { t } = useI18n();
   const revealRef = useScrollReveal();
+  const [slide, setSlide] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => setSlide((s) => (s + 1) % FEATURED_SLIDES.length), 6000);
+    return () => clearInterval(id);
+  }, []);
+
+  const dest = FEATURED_SLIDES[slide];
 
   return (
     <section ref={revealRef} className="relative px-4 pb-24">
       <div className="max-w-7xl mx-auto">
         <div className="reveal-blur relative overflow-hidden rounded-3xl">
-          <img
-            src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1600&auto=format&fit=crop"
-            alt="Bali"
-            className="h-[60vh] w-full object-cover"
-            loading="lazy"
-          />
+          {FEATURED_SLIDES.map((s, i) => (
+            <img
+              key={s.name}
+              src={s.image}
+              alt={s.name}
+              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${i === slide ? "opacity-100" : "opacity-0"}`}
+              loading="lazy"
+            />
+          ))}
+          <div className="relative h-[60vh] w-full" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
+          <div className="absolute top-6 right-6 flex gap-2 z-10">
+            {FEATURED_SLIDES.map((s, i) => (
+              <button
+                key={s.name}
+                onClick={() => setSlide(i)}
+                aria-label={s.name}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  i === slide ? "w-8 bg-gold" : "w-3 bg-white/40 hover:bg-white/70"
+                }`}
+              />
+            ))}
+          </div>
           <div className="absolute bottom-0 left-0 right-0 p-8 sm:p-14">
             <p className="font-mono-tech text-[11px] tracking-[0.3em] uppercase gold-text mb-3">
               {t("inspiration")}
             </p>
             <h2 className="font-editorial text-4xl sm:text-6xl text-foreground mb-4 max-w-2xl leading-[1.05]">
-              Bali
+              {dest.name}
             </h2>
             <p className="text-sm sm:text-base text-muted-foreground max-w-lg mb-6">
-              Arrozales infinitos, templos entre la niebla y el mejor coliving del planeta para nómadas.
+              {dest.desc}
             </p>
             <Button variant="outline" className="rounded-full border-gold/40 text-foreground hover:bg-gold/10 gap-2" asChild>
-              <Link to="/activities?destination=Bali">
+              <Link to={`/search-results?destination=${encodeURIComponent(dest.name)}`}>
                 {t("trending.title")} <ArrowDownRight size={15} />
               </Link>
             </Button>

@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Star, ArrowRight } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
+import { playSound } from "@/lib/sounds";
 
 const PLACEHOLDER = "/placeholder.svg";
 const ROTATE_MS = 5000;
@@ -108,6 +109,7 @@ const TrendingDestinations = () => {
   useEffect(() => {
     const id = setInterval(() => {
       setActive((a) => (a + 1) % destinations.length);
+      playSound("sparkle");
     }, ROTATE_MS);
     return () => clearInterval(id);
   }, []);
