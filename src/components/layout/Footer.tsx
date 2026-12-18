@@ -126,8 +126,13 @@ const Footer = () => {
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-10">
           {/* Brand */}
           <div className="col-span-2 md:col-span-1">
-            <span className="text-lg font-display font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
-              🛸 A Trip
+            <span className="flex items-center gap-2 text-lg font-display font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
+              <img
+                src="https://alienflow.space/lovable-uploads/ALogo.png"
+                alt="AlienFlowSpace DAO"
+                className="w-6 h-6 object-contain"
+              />
+              A Trip
             </span>
             <p className="mt-3 text-xs text-muted-foreground leading-relaxed">
               La super-app definitiva para viajeros. 12 servicios en un solo lugar.

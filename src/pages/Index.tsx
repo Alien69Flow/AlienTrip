@@ -6,6 +6,7 @@ import TrustBadges from "@/components/hero/TrustBadges";
 import TrendingDestinations from "@/components/sections/TrendingDestinations";
 import CategoryShowcase from "@/components/sections/CategoryShowcase";
 import Testimonials from "@/components/sections/Testimonials";
+import InterplanetarySelector from "@/components/sections/InterplanetarySelector";
 import PartnerMarquee from "@/components/sections/PartnerMarquee";
 import HowItWorks from "@/components/sections/HowItWorks";
 import { useI18n } from "@/lib/i18n";
@@ -102,6 +103,7 @@ const Index = () => {
       <PartnerMarquee />
       <HowItWorks />
       <TrendingDestinations />
+      <InterplanetarySelector />
       <CategoryShowcase />
       <Testimonials />
       <FeaturedDestination />

@@ -56,8 +56,12 @@ const Navbar = () => {
         <div className={`flex items-center justify-between transition-all duration-300 ${scrolled ? "h-14" : "h-16"}`}>
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2.5 shrink-0 group">
-            <span className="w-9 h-9 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center text-base group-hover:scale-105 transition-transform">
-              🛸
+            <span className="w-9 h-9 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center group-hover:scale-105 transition-transform overflow-hidden">
+              <img
+                src="https://alienflow.space/lovable-uploads/ALogo.png"
+                alt="AlienFlowSpace DAO"
+                className="w-6 h-6 object-contain"
+              />
             </span>
             <span className="text-xl font-editorial font-medium tracking-tight text-foreground group-hover:text-primary transition-colors">
               A Trip

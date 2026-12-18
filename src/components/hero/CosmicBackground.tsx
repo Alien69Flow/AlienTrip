@@ -13,9 +13,9 @@ const EARTH_PHOTO =
   "https://images.pexels.com/photos/30596225/pexels-photo-30596225.jpeg?auto=compress&cs=tinysrgb&w=1920";
 
 const ORBITERS = [
-  { size: 30, orbit: 190, duration: 22, icon: "🛰️", reverse: false },
-  { size: 22, orbit: 250, duration: 34, icon: "🛸", reverse: true },
-  { size: 16, orbit: 310, duration: 48, icon: "🚀", reverse: false },
+  { size: 38, orbit: 330, duration: 14, icon: "🛰️", reverse: false },
+  { size: 30, orbit: 430, duration: 22, icon: "🛸", reverse: true },
+  { size: 22, orbit: 530, duration: 32, icon: "🚀", reverse: false },
 ];
 
 const EarthScene = () => (

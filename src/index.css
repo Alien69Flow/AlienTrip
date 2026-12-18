@@ -280,9 +280,10 @@
 
 .earth-scene-planet {
   position: relative;
-  width: 380px;
-  height: 380px;
+  width: min(640px, 85vw);
+  height: min(640px, 85vw);
   flex-shrink: 0;
+  margin-top: 42vh;
 }
 
 .earth-planet {
@@ -301,7 +302,7 @@
 
 @keyframes planet-drift {
   0%   { transform: translateY(0) rotate(0deg); }
-  50%  { transform: translateY(-10px) rotate(2deg); }
+  50%  { transform: translateY(-16px) rotate(3deg); }
   100% { transform: translateY(0) rotate(0deg); }
 }
 
@@ -329,7 +330,6 @@
 }
 
 @media (max-width: 640px) {
-  .earth-scene-planet { width: 240px; height: 240px; }
   .earth-orbit { border-color: rgba(250, 204, 21, 0.12); }
 }
 

@@ -8,25 +8,25 @@ import {
 import { useI18n } from "@/lib/i18n";
 
 const categories = [
-  { to: "/activities", icon: Compass, desc: "Tours, museos y experiencias locales", iconColor: "text-rose-400" },
-  { to: "/ai-planner", icon: Bot, desc: "Plan and book with your AI copilot", iconColor: "text-primary", isNew: true },
-  { to: "/coliving", icon: Home, desc: "Live and work with global communities", iconColor: "text-green-400" },
-  { to: "/esim", icon: Smartphone, desc: "Instant data in 190+ countries", iconColor: "text-teal-400", isNew: true },
-  { to: "/flights", icon: Plane, desc: "Compare hundreds of airlines live", iconColor: "text-blue-400" },
-  { to: "/insurance", icon: Shield, desc: "Travel medical and trip cover", iconColor: "text-emerald-400", isNew: true },
-  { to: "/packages", icon: Package, desc: "Flight + hotel bundles, cheaper", iconColor: "text-violet-400" },
-  { to: "/rentals", icon: Car, desc: "Cars, vans and bikes on demand", iconColor: "text-purple-400" },
-  { to: "/restaurants", icon: UtensilsCrossed, desc: "Tables at the best tables in town", iconColor: "text-orange-400", isNew: true },
-  { to: "/stays", icon: Hotel, desc: "Hotels, hostels and apartments", iconColor: "text-amber-400" },
-  { to: "/transfers", icon: Bus, desc: "Airport and city transfers", iconColor: "text-indigo-400", isNew: true },
-  { to: "/trains", icon: TrainFront, desc: "Trains and buses across Europe", iconColor: "text-sky-400", isNew: true },
-  { to: "/trip-planner", icon: Route, desc: "Itineraries, budgets and maps", iconColor: "text-gold" },
+  { to: "/activities", icon: Compass, descKey: "cat.desc.activities", iconColor: "text-rose-400" },
+  { to: "/ai-planner", icon: Bot, descKey: "cat.desc.aiPlanner", iconColor: "text-primary", isNew: true },
+  { to: "/coliving", icon: Home, descKey: "cat.desc.coliving", iconColor: "text-green-400" },
+  { to: "/esim", icon: Smartphone, descKey: "cat.desc.esim", iconColor: "text-teal-400", isNew: true },
+  { to: "/flights", icon: Plane, descKey: "cat.desc.flights", iconColor: "text-blue-400" },
+  { to: "/insurance", icon: Shield, descKey: "cat.desc.insurance", iconColor: "text-emerald-400", isNew: true },
+  { to: "/packages", icon: Package, descKey: "cat.desc.packages", iconColor: "text-violet-400" },
+  { to: "/rentals", icon: Car, descKey: "cat.desc.rentals", iconColor: "text-purple-400" },
+  { to: "/restaurants", icon: UtensilsCrossed, descKey: "cat.desc.restaurants", iconColor: "text-orange-400", isNew: true },
+  { to: "/stays", icon: Hotel, descKey: "cat.desc.stays", iconColor: "text-amber-400" },
+  { to: "/transfers", icon: Bus, descKey: "cat.desc.transfers", iconColor: "text-indigo-400", isNew: true },
+  { to: "/trains", icon: TrainFront, descKey: "cat.desc.trains", iconColor: "text-sky-400", isNew: true },
+  { to: "/trip-planner", icon: Route, descKey: "cat.desc.tripPlanner", iconColor: "text-gold" },
 ];
 
 const CategoryShowcase = () => {
   const { t } = useI18n();
   const catKey = (to: string) =>
-    `nav.${to === "/ai-planner" ? "aiPlanner" : to.slice(1)}`;
+    `nav.${to === "/ai-planner" ? "aiPlanner" : to === "/trip-planner" ? "tripPlanner" : to.slice(1)}`;
 
   const sorted = [...categories].sort((a, b) =>
     t(catKey(a.to)).localeCompare(t(catKey(b.to)))
@@ -67,7 +67,7 @@ const CategoryShowcase = () => {
                 <h3 className="font-display font-semibold text-foreground text-sm mb-0.5">
                   {t(catKey(cat.to))}
                 </h3>
-                <p className="text-xs text-muted-foreground">{cat.desc}</p>
+                <p className="text-xs text-muted-foreground">{t(cat.descKey)}</p>
               </Link>
             </motion.div>
           ))}
