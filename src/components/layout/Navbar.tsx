@@ -3,13 +3,13 @@ import { Link, useLocation } from "react-router-dom";
 import {
   Bot, Bus, Car, Compass, Home, Hotel,
   Menu, Package, Plane, Route, Shield, Smartphone,
-  TrainFront, UtensilsCrossed, X, ChevronDown, User, Globe, Sun, Moon, CalendarDays, Volume2, VolumeX,
+  TrainFront, UtensilsCrossed, X, ChevronDown, User, Globe, Sun, Moon, CalendarDays, Volume2, VolumeX, Waves, Hand,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import { useI18n, LANGS } from "@/lib/i18n";
 import { useTheme } from "@/contexts/ThemeContext";
-import { playSound, isSoundMuted, setSoundMuted } from "@/lib/sounds";
+import { playSound, isSoundMuted, setSoundMuted, getVolumes, setAmbientVolume, setInteractionVolume, speakName } from "@/lib/sounds";
 
 const Navbar = () => {
   const location = useLocation();
@@ -20,6 +20,12 @@ const Navbar = () => {
   const [langOpen, setLangOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [muted, setMuted] = useState(isSoundMuted());
+  const [volOpen, setVolOpen] = useState(false);
+  const [ambient, setAmbient] = useState(getVolumes().ambient);
+  const [interaction, setInteraction] = useState(getVolumes().interaction);
+
+  const changeAmbient = (v: number) => { setAmbient(v); setAmbientVolume(v); };
+  const changeInteraction = (v: number) => { setInteraction(v); setInteractionVolume(v); };
 
   const toggleMute = () => {
     const next = !muted;
@@ -103,6 +109,7 @@ const Navbar = () => {
                   key={link.to}
                   to={link.to}
                   onClick={() => playSound("click")}
+                  onMouseEnter={() => speakName(link.label, "es")}
                   className="relative px-3 py-1.5 text-[12px] uppercase tracking-[0.12em] font-mono-tech transition-all duration-200"
                 >
                   <span className={active ? "text-primary" : "text-muted-foreground hover:text-foreground"}>
@@ -201,6 +208,60 @@ const Navbar = () => {
                           {l.label}
                         </button>
                       ))}
+                    </motion.div>
+                  </>
+                )}
+              </AnimatePresence>
+            </div>
+            {/* Sound: mute + independent volume sliders */}
+            <div className="relative">
+              <button
+                onClick={() => setVolOpen(!volOpen)}
+                aria-label="Volume controls"
+                className="p-2 text-muted-foreground hover:text-gold hover:bg-secondary/50 rounded-full transition-colors"
+              >
+                {muted ? <VolumeX size={17} /> : <Volume2 size={17} />}
+              </button>
+              <AnimatePresence>
+                {volOpen && (
+                  <>
+                    <div className="fixed inset-0 z-40" onClick={() => setVolOpen(false)} />
+                    <motion.div
+                      initial={{ opacity: 0, y: -4, scale: 0.97 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: -4, scale: 0.97 }}
+                      transition={{ duration: 0.15 }}
+                      className="absolute right-0 top-full mt-2 w-60 bg-popover/95 backdrop-blur-xl border border-border/50 rounded-2xl shadow-2xl p-4 z-50 space-y-4"
+                    >
+                      <div>
+                        <div className="flex items-center gap-2 mb-2 text-muted-foreground">
+                          <Waves size={13} className="text-gold" />
+                          <span className="text-[11px] font-medium uppercase tracking-wider">Ambiente</span>
+                        </div>
+                        <input
+                          type="range" min={0} max={1} step={0.05}
+                          value={ambient}
+                          onChange={(e) => changeAmbient(parseFloat(e.target.value))}
+                          className="w-full accent-gold"
+                          aria-label="Ambient volume"
+                        />
+                      </div>
+                      <div>
+                        <div className="flex items-center gap-2 mb-2 text-muted-foreground">
+                          <Hand size={13} className="text-primary" />
+                          <span className="text-[11px] font-medium uppercase tracking-wider">Interacción</span>
+                        </div>
+                        <input
+                          type="range" min={0} max={1} step={0.05}
+                          value={interaction}
+                          onChange={(e) => changeInteraction(parseFloat(e.target.value))}
+                          className="w-full accent-gold"
+                          aria-label="Interaction volume"
+                        />
+                      </div>
+                      <p className="text-[10px] text-muted-foreground leading-snug">
+                        La voz del cursor también sigue el volumen de interacción.
+                      </p>
                     </motion.div>
                   </>
                 )}

@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Star, ArrowRight } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
-import { playSound } from "@/lib/sounds";
+import { playSound, speakName } from "@/lib/sounds";
 
 const PLACEHOLDER = "/placeholder.svg";
 const ROTATE_MS = 5000;
@@ -146,6 +146,7 @@ const TrendingDestinations = () => {
             transition={{ duration: 0.5 }}
             className="relative h-[26rem] sm:h-[30rem] rounded-3xl overflow-hidden cursor-pointer group mb-8 border border-border"
             onClick={() => go(featured.name)}
+            onMouseEnter={() => speakName(featured.name, "es")}
           >
             <img
               src={featured.image}
@@ -186,7 +187,7 @@ const TrendingDestinations = () => {
           {destinations.map((d, i) => (
             <button
               key={d.id}
-              onClick={() => setActive(i)}
+              onClick={() => { playSound("sparkle"); setActive(i); }}
               aria-label={d.name}
               className={`h-1.5 rounded-full transition-all duration-300 ${
                 i === active ? "w-6 bg-gold" : "w-1.5 bg-muted-foreground/40 hover:bg-muted-foreground/70"
@@ -203,6 +204,7 @@ const TrendingDestinations = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: (i % 4) * 0.08 }}
+              onMouseEnter={() => speakName(dest.name.split("|")[0], "es")}
               onClick={() => go(dest.name)}
               className={`group lux-card rounded-2xl overflow-hidden cursor-pointer bg-card border transition-colors ${
                 i === active ? "border-gold/60" : "border-border"

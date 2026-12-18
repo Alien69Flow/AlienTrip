@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import { speakName } from "@/lib/sounds";
 import {
   Bot, Bus, Car, Compass, Home, Hotel,
   Package, Plane, Route, Shield, Smartphone,
@@ -24,7 +25,7 @@ const categories = [
 ];
 
 const CategoryShowcase = () => {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const catKey = (to: string) =>
     `nav.${to === "/ai-planner" ? "aiPlanner" : to === "/trip-planner" ? "tripPlanner" : to.slice(1)}`;
 
@@ -53,6 +54,7 @@ const CategoryShowcase = () => {
             >
               <Link
                 to={cat.to}
+                onMouseEnter={() => speakName(t(catKey(cat.to)), lang)}
                 className="block p-5 rounded-xl bg-card border border-border hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 hover:-translate-y-0.5 group transition-all duration-300 relative"
               >
                 {cat.isNew && (

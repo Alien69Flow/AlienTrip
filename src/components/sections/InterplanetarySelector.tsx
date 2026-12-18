@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Rocket } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
+import { speakName } from "@/lib/sounds";
 import { providerFavicon, flightProviders, stayProviders, activityProviders } from "@/lib/partnerLinks";
 
 type PlanetDestination = {
@@ -102,6 +103,7 @@ const InterplanetarySelector = () => {
             <button
               key={p.id}
               onClick={() => setSelected(p)}
+              onMouseEnter={() => speakName(t(p.nameKey), "es")}
               className={`flex items-center gap-2 px-4 py-2.5 rounded-full border text-sm transition-all duration-200 ${
                 selected.id === p.id
                   ? "border-gold/60 bg-gold/10 text-foreground shadow-lg shadow-gold/10"
