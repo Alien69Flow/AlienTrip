@@ -22,6 +22,7 @@ export default {
         sans: ["Inter", "sans-serif"],
         display: ["Space Grotesk", "sans-serif"],
         editorial: ["Fraunces", "Georgia", "serif"],
+        hero: ["Outfit", "Inter", "sans-serif"],
         monotech: ["JetBrains Mono", "ui-monospace", "monospace"],
       },
       colors: {

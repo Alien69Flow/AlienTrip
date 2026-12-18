@@ -75,11 +75,11 @@ const Index = () => {
             </div>
 
             <h1
-              className={`font-editorial text-5xl sm:text-7xl md:text-8xl font-light text-foreground leading-[1.02] tracking-tight drop-shadow-[0_2px_18px_rgba(0,0,0,0.45)] ${fadeUp(loaded, "delay-100")}`}
+              className={`font-hero text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-tight text-foreground leading-[1.04] drop-shadow-[0_3px_24px_rgba(0,0,0,0.55)] ${fadeUp(loaded, "delay-100")}`}
             >
               {t("hero.title1")}
               <br />
-              <em className="gold-text not-italic font-editorial italic">{t("hero.title2")}</em>
+              <em className="gold-text not-italic">{t("hero.title2")}</em>
             </h1>
 
             <p

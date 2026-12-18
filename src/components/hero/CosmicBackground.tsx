@@ -1,7 +1,7 @@
-// Cinematic rotating photo backdrop — planet Earth, Milky Way, aurora and
-// desert night landscapes cross-fading with a slow Ken Burns zoom, in the
-// style of the reference space-tourism projects. A dark gradient layer keeps
-// all hero text readable on top.
+// Cinematic intro in the style of the Astralis space-tourism template:
+// first a realistic Earth with orbiting rings (CSS), then a rotating photo
+// backdrop (Earth, Milky Way, aurora, desert night) cross-fading with a slow
+// Ken Burns zoom. Dark layers keep hero text readable on top.
 const BACKDROPS = [
   "https://images.pexels.com/photos/30596239/pexels-photo-30596239.jpeg?auto=compress&cs=tinysrgb&w=1920",
   "https://images.pexels.com/photos/39470575/pexels-photo-39470575.jpeg?auto=compress&cs=tinysrgb&w=1920",
@@ -9,13 +9,57 @@ const BACKDROPS = [
   "https://images.pexels.com/photos/8357639/pexels-photo-8357639.jpeg?auto=compress&cs=tinysrgb&w=1920",
 ];
 
+const EARTH_PHOTO =
+  "https://images.pexels.com/photos/30596225/pexels-photo-30596225.jpeg?auto=compress&cs=tinysrgb&w=1920";
+
+const ORBITERS = [
+  { size: 30, orbit: 190, duration: 22, icon: "🛰️", reverse: false },
+  { size: 22, orbit: 250, duration: 34, icon: "🛸", reverse: true },
+  { size: 16, orbit: 310, duration: 48, icon: "🚀", reverse: false },
+];
+
+const EarthScene = () => (
+  <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
+    <img
+      src={EARTH_PHOTO}
+      alt=""
+      className="absolute inset-0 h-full w-full object-cover opacity-40 cosmic-zoom"
+      loading="eager"
+    />
+    {/* Planet sphere centered, peeking from the bottom like the reference */}
+    <div className="earth-scene-planet relative mt-[38vh]">
+      <div className="earth-planet" />
+      {ORBITERS.map((o, i) => (
+        <div
+          key={i}
+          className="earth-orbit"
+          style={{
+            width: `${o.orbit * 2}px`,
+            height: `${o.orbit * 2}px`,
+            animationDuration: `${o.duration}s`,
+            animationDirection: o.reverse ? "reverse" : "normal",
+          }}
+        >
+          <span
+            className="earth-orbiter select-none"
+            style={{ fontSize: `${o.size}px` }}
+          >
+            {o.icon}
+          </span>
+        </div>
+      ))}
+    </div>
+  </div>
+);
+
 const CosmicBackground = () => {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <EarthScene />
       {BACKDROPS.map((src, i) => (
         <div
           key={src}
-          className="cosmic-slide"
+          className="cosmic-slide cosmic-slide--delayed"
           style={{ backgroundImage: `url(${src})`, animationDelay: `${i * 14}s` }}
         />
       ))}
