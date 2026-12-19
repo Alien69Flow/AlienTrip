@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import {
   Bot, Bus, Car, Compass, Home, Hotel,
   Menu, Package, Plane, Route, Shield, Smartphone,
-  TrainFront, UtensilsCrossed, X, ChevronDown, User, Globe, Sun, Moon, CalendarDays, Volume2, VolumeX, Waves, Hand,
+  TrainFront, UtensilsCrossed, X, ChevronDown, User, Globe, Sun, Moon, CalendarDays, Volume2, VolumeX, Waves, Hand, Heart,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
@@ -63,6 +63,7 @@ const Navbar = () => {
     { to: "/coliving", label: t("nav.coliving"), icon: Home },
     { to: "/esim", label: t("nav.esim"), icon: Smartphone },
     { to: "/events", label: t("nav.events"), icon: CalendarDays },
+    { to: "/favorites", label: t("nav.favorites"), icon: Heart },
     { to: "/flights", label: t("nav.flights"), icon: Plane },
     { to: "/insurance", label: t("nav.insurance"), icon: Shield },
     { to: "/packages", label: t("nav.packages"), icon: Package },

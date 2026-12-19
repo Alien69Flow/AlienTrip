@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Star, ArrowRight } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
-import { playSound, speakName } from "@/lib/sounds";
+import { speakName } from "@/lib/sounds";
 
 const PLACEHOLDER = "/placeholder.svg";
 const ROTATE_MS = 5000;
@@ -109,7 +109,6 @@ const TrendingDestinations = () => {
   useEffect(() => {
     const id = setInterval(() => {
       setActive((a) => (a + 1) % destinations.length);
-      playSound("sparkle");
     }, ROTATE_MS);
     return () => clearInterval(id);
   }, []);
@@ -187,7 +186,7 @@ const TrendingDestinations = () => {
           {destinations.map((d, i) => (
             <button
               key={d.id}
-              onClick={() => { playSound("sparkle"); setActive(i); }}
+              onClick={() => setActive(i)}
               aria-label={d.name}
               className={`h-1.5 rounded-full transition-all duration-300 ${
                 i === active ? "w-6 bg-gold" : "w-1.5 bg-muted-foreground/40 hover:bg-muted-foreground/70"

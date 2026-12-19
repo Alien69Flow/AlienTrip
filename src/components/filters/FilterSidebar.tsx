@@ -4,7 +4,6 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Star, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { playSound } from "@/lib/sounds";
 
 interface FilterSidebarProps {
   categories: { id: string; label: string }[];
@@ -18,12 +17,10 @@ export const FilterSidebar = ({ categories, maxPrice = 1000, onFilterChange }: F
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
 
   const handleApply = () => {
-    playSound("ping");
     onFilterChange({ priceRange, minRating, categories: selectedCategories });
   };
 
   const handleReset = () => {
-    playSound("close");
     setPriceRange([0, maxPrice]);
     setMinRating(0);
     setSelectedCategories([]);
@@ -31,7 +28,6 @@ export const FilterSidebar = ({ categories, maxPrice = 1000, onFilterChange }: F
   };
 
   const toggleCategory = (id: string) => {
-    playSound("blip");
     setSelectedCategories(prev => 
       prev.includes(id) ? prev.filter(c => c !== id) : [...prev, id]
     );
