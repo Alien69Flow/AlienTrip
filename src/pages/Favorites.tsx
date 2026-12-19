@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Heart, Star, Trash2, SearchX } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { PageHeader } from "@/components/layout/PageHeader";
+import PageHeader from "@/components/layout/PageHeader";
 import { useUser } from "@/contexts/UserContext";
 import { useI18n } from "@/lib/i18n";
 import { speakName } from "@/lib/sounds";

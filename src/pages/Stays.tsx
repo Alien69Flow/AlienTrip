@@ -37,6 +37,8 @@ const Stays = () => {
   const [viewMode, setViewMode] = useState<ViewMode>("list");
   const [filteredStays, setFilteredStays] = useState(mockStays);
   const [bookingItem, setBookingItem] = useState<any>(null);
+  const [sort, setSort] = useState("recommended");
+  const [dailyBudget, setDailyBudget] = useState<number | null>(null);
 
   const baseStays = destination
     ? mockStays.filter((s) => s.location.toLowerCase().includes(destination))
@@ -45,6 +47,17 @@ const Stays = () => {
   useEffect(() => {
     setFilteredStays(baseStays);
   }, [destination]);
+
+  useEffect(() => {
+    let result = [...baseStays];
+    if (dailyBudget != null) {
+      result = result.filter((s) => s.price <= dailyBudget);
+    }
+    if (sort === "price-asc") result.sort((a, b) => a.price - b.price);
+    else if (sort === "price-desc") result.sort((a, b) => b.price - a.price);
+    else if (sort === "rating") result.sort((a, b) => b.rating - a.rating);
+    setFilteredStays(result);
+  }, [sort, dailyBudget, destination]);
 
   const handleFilterChange = (filters: any) => {
     let filtered = [...baseStays];
@@ -143,7 +156,9 @@ const Stays = () => {
           viewMode={viewMode}
           onViewChange={setViewMode}
           resultCount={filteredStays.length}
-          onSortChange={(sort) => console.log(sort)}
+          onSortChange={setSort}
+          maxDailyBudget={200}
+          onDailyBudgetChange={setDailyBudget}
         />
 
         <div className="flex gap-8">
